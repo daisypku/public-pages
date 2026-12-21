@@ -99,9 +99,17 @@ function absoluteUrl(value, base) {
   return new URL(value, base).href;
 }
 
-function firstMeaningfulPodcastParagraph(runBlock) {
-  const paragraphs = Array.from(runBlock.querySelectorAll("p")).map(textOf).filter(Boolean);
-  return paragraphs.find((line) => !line.startsWith("来源：") && !line.startsWith("原链接：")) || paragraphs[0] || "今天没有新的完整摘要。";
+function podcastIntroduction(episodeTitle) {
+  // Stop at the episode boundary so a missing introduction cannot borrow the next one.
+  for (let node = episodeTitle?.nextElementSibling; node; node = node.nextElementSibling) {
+    if (node.matches("h2, h3, ul, ol, hr")) break;
+    if (!node.matches("p")) continue;
+    const line = textOf(node);
+    if (!line || /^(来源|原链接|状态|转录状态|发布时间)\s*[：:]/.test(line)) continue;
+    if (/^材料不足\s*[：:]/.test(line)) break;
+    return line;
+  }
+  return "本期暂无内容简介。";
 }
 
 async function hydratePodcastBrief() {
@@ -139,8 +147,9 @@ async function hydratePodcastBrief() {
     const runBlock = articleDoc.querySelector(".run-block");
     if (!runBlock) throw new Error("podcast run block not found");
 
-    const heading = textOf(runBlock.querySelector("h2"));
-    const summary = firstMeaningfulPodcastParagraph(runBlock);
+    const episodeTitle = runBlock.querySelector("h3");
+    const heading = textOf(episodeTitle);
+    const summary = podcastIntroduction(episodeTitle);
     const bullets = Array.from(runBlock.querySelectorAll("li")).map(textOf).filter(Boolean).slice(0, 3);
 
     titleEl.textContent = heading || "今日暂无完整摘要";
