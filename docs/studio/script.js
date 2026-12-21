@@ -27,43 +27,31 @@ function renderMiniTable(target, rows, columns) {
     .join("");
 }
 
-function shortPreview(text, limit) {
-  const chars = Array.from(text);
-  if (chars.length <= limit) return text;
-  const prefix = chars.slice(0, limit - 1).join("");
-  const sentence = prefix.match(/^.*[。！？!?]/u);
-  if (sentence) return sentence[0];
-  const boundary = prefix.search(/[，；、,;\s][^，；、,;\s]*$/u);
-  return (boundary >= prefix.length / 2 ? prefix.slice(0, boundary) : prefix).trimEnd() + "…";
-}
-
 function extractConclusion(doc) {
-  const labels = ["市场状态", "最强方向", "最弱方向", "今日策略"];
-  // Only read labeled siblings in the report's opening market snapshot.
-  const heading = firstByHeading(doc, "div > b, div > strong", /^市场状态[：:]?$/);
-  const box = heading?.parentElement?.parentElement;
-  if (!box) return [];
-
-  const fields = new Map();
-  for (const row of box.children) {
-    if (row.querySelector(":scope > div")) continue;
-    const match = textOf(row).match(/^[^\p{L}\p{N}]*(市场状态|最强方向|最弱方向|今日策略)\s*[：:]\s*(.+)$/u);
-    if (!match) continue;
-    const [, label, body] = match;
-    if (fields.has(label)) continue;
-    // The report separates its verdict from the rationale with an em dash.
-    const brief = label.endsWith("方向")
-      ? body.replace(/（[^（）]{8,}）/g, "").trim()
-      : body.split(/\s*—+\s*/, 1)[0].trim();
-    fields.set(label, shortPreview(brief || body, 44));
+  const candidates = Array.from(doc.querySelectorAll("body div"));
+  for (const node of candidates) {
+    const directLines = Array.from(node.children)
+      .filter((child) => child.tagName === "DIV")
+      .map(textOf)
+      .filter(Boolean);
+    const matchedLines = directLines.filter((line) =>
+      line.includes("市场状态") || line.includes("最强方向") || line.includes("今日策略")
+    );
+    const hasConclusionShape = matchedLines.length >= 3;
+    if (hasConclusionShape) return directLines.slice(0, 4);
   }
-  return labels.filter(label => fields.has(label)).map(label => [label, fields.get(label)]);
+  return [];
 }
 
-function renderConclusionLine([label, body]) {
-  return `<p><strong>${label}</strong><span>${escapeHtml(body)}</span></p>`;
-}
+function renderConclusionLine(line) {
+  const normalized = line.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+\s*/, "");
+  const separatorIndex = normalized.search(/：|:/);
+  if (separatorIndex < 0) return `<p><span>${normalized}</span></p>`;
 
+  const label = normalized.slice(0, separatorIndex).trim();
+  const body = normalized.slice(separatorIndex + 1).trim();
+  return `<p><strong>${label}</strong><span>${body}</span></p>`;
+}
 function extractLiquidity(doc) {
   const heading = firstByHeading(doc, "h4", /市场流动性|Liquidity/);
   const box = heading?.parentElement;
@@ -111,22 +99,9 @@ function absoluteUrl(value, base) {
   return new URL(value, base).href;
 }
 
-function podcastPreview(doc) {
-  // A run contains multiple episodes. Never borrow another episode's summary.
-  for (const heading of doc.querySelectorAll(".run-block h3")) {
-    const title = textOf(heading);
-    if (!title) continue;
-    for (let node = heading.nextElementSibling; node; node = node.nextElementSibling) {
-      if (node.matches("h2, h3, ul, ol, hr")) break;
-      if (!node.matches("p")) continue;
-      const line = textOf(node);
-      if (/^(材料不足|正文不足|暂无摘要|状态\s*[：:]\s*未读)/.test(line)) break;
-      if (!line || /^(?:来源|原链接|链接|状态|转录状态|发布时间|发布日期)\s*[：:]|^https?:\/\//i.test(line)) continue;
-      const summary = line.replace(/^(?:内容摘要|摘要|概述)\s*[：:]\s*/, "");
-      if (summary) return { title: shortPreview(title, 96), summary: shortPreview(summary, 120) };
-    }
-  }
-  return null;
+function firstMeaningfulPodcastParagraph(runBlock) {
+  const paragraphs = Array.from(runBlock.querySelectorAll("p")).map(textOf).filter(Boolean);
+  return paragraphs.find((line) => !line.startsWith("来源：") && !line.startsWith("原链接：")) || paragraphs[0] || "今天没有新的完整摘要。";
 }
 
 async function hydratePodcastBrief() {
@@ -134,8 +109,9 @@ async function hydratePodcastBrief() {
   const statusEl = document.querySelector("#podcastStatus");
   const titleEl = document.querySelector("#podcastFirstTitle");
   const summaryEl = document.querySelector("#podcastFirstSummary");
+  const bulletsEl = document.querySelector("#podcastFirstBullets");
   const linkEl = document.querySelector("#podcastLink");
-  if (!coverEl || !statusEl || !titleEl || !summaryEl || !linkEl) return;
+  if (!coverEl || !statusEl || !titleEl || !summaryEl || !bulletsEl || !linkEl) return;
 
   try {
     const indexResponse = await fetch(PODCAST_READER_URL, { cache: "no-store" });
@@ -160,14 +136,21 @@ async function hydratePodcastBrief() {
     const dateText = textOf(articleDoc.querySelector(".page-date")) || textOf(latestLink.querySelector(".card-date"));
     statusEl.textContent = dateText ? `${dateText} 更新` : "已更新";
 
-    const preview = podcastPreview(articleDoc);
-    titleEl.textContent = preview?.title || "";
-    summaryEl.textContent = preview?.summary || "本期暂无可预览的摘要。";
+    const runBlock = articleDoc.querySelector(".run-block");
+    if (!runBlock) throw new Error("podcast run block not found");
+
+    const heading = textOf(runBlock.querySelector("h2"));
+    const summary = firstMeaningfulPodcastParagraph(runBlock);
+    const bullets = Array.from(runBlock.querySelectorAll("li")).map(textOf).filter(Boolean).slice(0, 3);
+
+    titleEl.textContent = heading || "今日暂无完整摘要";
+    summaryEl.textContent = summary;
+    bulletsEl.innerHTML = bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    bulletsEl.hidden = bullets.length === 0;
     linkEl.href = articleUrl;
     linkEl.textContent = "阅读今日简报";
   } catch (error) {
     statusEl.textContent = "等待更新";
-    summaryEl.textContent = "暂时无法读取摘要，请打开播客简报查看。";
   }
 }
 async function hydrateInvestmentBrief() {
