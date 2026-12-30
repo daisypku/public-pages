@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102033'/%3E%3Ccircle cx='32' cy='28' r='11' fill='none' stroke='%239fd3cc' stroke-width='4'/%3E%3Cpath d='M20 44c4-4 8-6 12-6s8 2 12 6' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>播客简报</title>
   <style>
-:root { color-scheme: light; --ink:#17202a; --muted:#687385; --line:#dfe5ec; --paper:#fff; --canvas:#f3f6f8; --accent:#0b57d0; --green:#0f766e; }
+:root { color-scheme: light; --ink:#17202a; --muted:#687385; --line:#dfe5ec; --paper:#fff; --canvas:#f3f6f8; --accent:#0b57d0; --green:#0f766e; --navy:#102033; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.65; color:var(--ink); background:linear-gradient(180deg,#eef4f7 0,rgba(238,244,247,0) 360px),var(--canvas); }
 a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
@@ -16,6 +17,15 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .hero h1 { margin:0; max-width:760px; font-size:4.4rem; line-height:.98; letter-spacing:0; }
 .lede { max-width:650px; margin:22px 0 0; color:var(--muted); font-size:1.1rem; }
 .hero-link { margin-top:18px; font-weight:800; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.hero-btn { display:inline-flex; align-items:center; padding:9px 15px; border-radius:7px; background:var(--navy); color:#fff; font-size:.94rem; font-weight:750; border:1px solid var(--navy); }
+.hero-btn:hover { text-decoration:none; opacity:.92; }
+.hero-btn-secondary { background:var(--paper); color:var(--navy); border-color:#c6d1dc; }
+.hero-btn-secondary:hover { border-color:var(--navy); }
+.index-search { display:flex; align-items:center; gap:12px; margin-top:26px; }
+.index-search input { flex:1; min-width:0; padding:11px 14px; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px rgba(23,32,42,.04); }
+.index-search input:focus { outline:2px solid rgba(11,87,208,.22); border-color:var(--accent); }
+.search-status { color:var(--muted); font-size:.88rem; white-space:nowrap; }
 .hero-art { margin:0; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 18px 40px rgba(23,32,42,.1); }
 .hero-art img, .article-postcard img { width:100%; height:100%; display:block; object-fit:cover; }
 .article-postcard { margin:0 0 34px; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:#eef4f7; }
@@ -27,6 +37,7 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .older-digests .cards { margin-top:4px; }
 .older-count { color:var(--muted); font-size:.88rem; font-weight:500; }
 .digest-card { margin:0; }
+.digest-card[hidden] { display:none; }
 .digest-card a { min-height:92px; display:grid; grid-template-columns:150px 1fr auto; gap:20px; align-items:center; padding:20px 22px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 10px 28px rgba(23,32,42,.05); }
 .digest-card a:hover { text-decoration:none; border-color:#b9c7d8; transform:translateY(-1px); }
 .card-date { color:var(--green); font-weight:700; font-variant-numeric:tabular-nums; }
@@ -38,7 +49,7 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .article-page h2 { font-size:1.25rem; margin:42px 0 12px; padding-top:18px; border-top:1px solid var(--line); }
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
-@media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} }
+@media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
 </style>
 </head>
 <body class="index-page">
@@ -49,59 +60,63 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
     <p class="kicker">Podcast Digest</p>
     <h1>播客简报</h1>
     <p class="lede">把长播客整理成中文简报，并用知识地图跟踪人物、公司、技术和话题如何反复出现。</p>
-    <p class="hero-link"><a href="map.html">打开播客知识地图</a></p>
+    <p class="hero-link hero-actions"><a class="hero-btn" href="map.html">打开播客知识地图</a><a class="hero-btn hero-btn-secondary" href="signals.html">今日信号</a></p>
   </div>
   <figure class="hero-art">
     <img src="assets/postcards/20261229.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
   </figure>
 </section>
+<section class="index-search" aria-label="搜索简报">
+  <input id="digest-search" type="search" placeholder="搜索简报标题、播客名或日期（例如 Atlassian、OpenAI、12/29）" autocomplete="off">
+  <span id="digest-search-status" class="search-status" role="status"></span>
+</section>
 <section class="digest-list" aria-label="Recent daily digests">
   <div class="section-heading">
     <h2>最近一周</h2>
   </div>
-  <ul class="cards"><li class="digest-card">
+  <ul class="cards"><li class="digest-card" data-search="12/29 播客简报 2026-12-29 播客简报 2026-12-29 历史精选 The Atlassian IPO Carbon Removal: A Primer - [Business Breakdowns, EP. 89] Acquired Business Breakdowns">
   <a href="20261229.html">
     <span class="card-date">12/29</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/28 播客简报 2026-12-28 播客简报 2026-12-28 今日更新 Improve Fascia for Health, Mobility &amp; Pain Relief Dopamine Detox: How To Fix Your Dopamine in 30 Days | Dr Anna Lembke Why We&#x27;re Still Learning From Perry Mehrling (1959-2026) 历史精选 Qualcomm - Broadcom Carbon Reduction: Changing Business Practices - [Business Breakdowns, EP. 90] Huberman Lab Diary of a CEO Odd Lots Acquired Business Breakdowns">
   <a href="20261228.html">
     <span class="card-date">12/28</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/27 播客简报 2026-12-27 播客简报 2026-12-27 今日更新 How to Compete &amp; Win in the Age of AI | Bret Taylor, Sierra 历史精选 The Stitch Fix IPO L’Oreal: Because You’re Worth It - [Business Breakdowns, EP. 91] David-Senra Acquired Business Breakdowns">
   <a href="20261227.html">
     <span class="card-date">12/27</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/26 播客简报 2026-12-26 播客简报 2026-12-26 历史精选 Apple - Beats Hermès: The Luxury Icon - [Business Breakdowns, EP. 92] Acquired Business Breakdowns">
   <a href="20261226.html">
     <span class="card-date">12/26</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/25 播客简报 2026-12-25 播客简报 2026-12-25 今日更新 Henry Kravis: Building KKR, Lessons from Failed Deals and What Keeps Him Humble The Life of Jesus Most Replayed Moment: How Will AI Influence Religion and Purpose? Wes Huff Danny Meyer on What It Takes to Scale a Restaurant 历史精选 2017 Holiday Special WeChat: China’s Operating System - [Business Breakdowns, EP. 93] In Good Company with Nicolai Tangen Founders Diary of a CEO Odd Lots Acquired Business Breakdowns">
   <a href="20261225.html">
     <span class="card-date">12/25</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/24 播客简报 2026-12-24 播客简报 2026-12-24 今日更新 Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia &amp; Fighting for Open Source Nubank: Coming to America - [Business Breakdowns, EP.250] From the Vault: Josh Johnson on Finding Meaning in a System Built to Fracture You Essentials: Harnessing Passion, Drive &amp; Persistence for Lifelong Success | Tony Hawk Child Psychologist Dr Becky Kennedy: Are We Raising a Generation That&#x27;s Too Soft? 历史精选 Zappos (with Alfred Lin) Orangetheory Fitness: A Franchise HIIT - [Business Breakdowns, EP. 94] All-In with Chamath, Jason, Sacks &amp; Friedberg Business Breakdowns What now with Trevor Noah Huberman Lab Diary of a CEO Acquired Business Breakdowns">
   <a href="20261224.html">
     <span class="card-date">12/24</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/23 播客简报 2026-12-23 播客简报 2026-12-23 今日更新 A Conversation with Jensen Huang: Rebuilding Trust Through Action Masayoshi Son: Superintelligence, Open-Source Risks and Lessons from the Dot-Com Era Jeremy Stern on Art, Culture, and Politics in the Shadow of AI - [Invest Like the Best, EP.506] Sergey Levine – Will we unlock general-purpose robotics in 2027? A Media &amp; Marketing Masterclass | Jordi Hays &amp; John Coogan, TBPN 历史精选 Raising a Seed Round with Against Gravity CEO Nick Fajt Qualcomm: Making Smartphones Smart - [Business Breakdowns, EP. 95] No Priors In Good Company with Nicolai Tangen Invest Like the Best Dwarkesh Podcast David-Senra Acquired Business Breakdowns">
   <a href="20261223.html">
     <span class="card-date">12/23</span>
     <span class="card-title">每日播客简报</span>
@@ -113,49 +128,49 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
 <section class="digest-list older-digests" aria-label="Earlier daily digests">
   <details>
     <summary>更早单集 <span class="older-count">7 篇</span></summary>
-    <ul class="cards"><li class="digest-card">
+    <ul class="cards"><li class="digest-card" data-search="12/22 播客简报 2026-12-22 播客简报 2026-12-22 今日更新 Capital Punishment Adam Tooze on the 20th Anniversary of Wages of Destruction 历史精选 Nest The Business of Sport: NFL, F1, PGA Tour - [Business Breakdowns, EP. 96] The Capital Cycle Podcast Odd Lots Acquired Business Breakdowns">
   <a href="20261222.html">
     <span class="card-date">12/22</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/21 播客简报 2026-12-21 播客简报 2026-12-21 今日更新 Lutnick Testifies, Market Rallies, RSI Potential, Buffett&#x27;s Leaked Will #507 – Anthropic, Claude, Claude Code, AI Agents &amp; the Future of Programming E265｜AI十倍速的一周：聊聊Skydive、Astra6.3和被吃掉的垂直模型 How Psychedelics Change Your Brain | Dr. Gül Dölen Passive Income Experts: They&#x27;re Making $1M With Zero Employees! | Daniel Priestley &amp; Chris Koerner 历史精选 SoftBank, Fortress and the Vision Fund Constellation Software: Principled, Profitable, Permanent - [Business Breakdowns, EP. 97] All-In with Chamath, Jason, Sacks &amp; Friedberg Lex Fridman Podcast 硅谷101 Huberman Lab Diary of a CEO Acquired Business Breakdowns">
   <a href="20261221.html">
     <span class="card-date">12/21</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/20 播客简报 2026-12-20 播客简报 2026-12-20 今日更新 Lutnick Testifies, Market Rallies, RSI Potential, Buffett&#x27;s Leaked Will Inside the Mind of MrBeast 历史精选 The Dropbox IPO Ryanair: Low Cost Obsessed - [Business Breakdowns, EP. 98] All-In with Chamath, Jason, Sacks &amp; Friedberg David-Senra Acquired Business Breakdowns">
   <a href="20261220.html">
     <span class="card-date">12/20</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/19 播客简报 2026-12-19 播客简报 2026-12-19 今日更新 Lutnick Testifies, Market Rallies, RSI Potential, Buffett&#x27;s Leaked Will #442 How Mike Tyson Was Brainwashed Into Greatness 历史精选 Spotify’s Direct Listing Wise: Moving Money Around the World - [Business Breakdowns, EP. 99] All-In with Chamath, Jason, Sacks &amp; Friedberg Founders Acquired Business Breakdowns">
   <a href="20261219.html">
     <span class="card-date">12/19</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/18 播客简报 2026-12-18 播客简报 2026-12-18 今日更新 What&#x27;s Next in AI for 2027? RSI, Biology, Robotics &amp; Cybersecurity Friday Wrap-Up: Takeaways from 2026 193: 对话妙动杨硕：机器人工程师也可以很浪漫 Most Replayed Moment: Rick Rubin - Why You Doubt Yourself And How To Stop Goldman&#x27;s Hatzius and Snider on What Stocks and the Economy Will Do in 2027 历史精选 PowerPoint IPL: The World’s Fastest Growing Sports League - [Business Breakdowns, EP. 100] No Priors In Good Company with Nicolai Tangen 晚点聊 LatePod Diary of a CEO Odd Lots Acquired Business Breakdowns">
   <a href="20261218.html">
     <span class="card-date">12/18</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/17 播客简报 2026-12-17 播客简报 2026-12-17 今日更新 Andy Jassy: Amazon&#x27;s AI Buildout, $1T AWS, Open Source, NYC vs Amazon &amp; the Data Center Fight Abdul El-Sayed: Giving You a Fair Life Why Ambition &amp; High Pain Tolerance Are Critical | Karim Atiyeh, Ramp Essentials: How Your Brain&#x27;s Reward Circuits Drive Your Choices | Dr. Robert Malenka This 1 Hidden Part Of Your Brain Is The Reason You&#x27;ll FAIL Your New Year&#x27;s Goals! | Joe Hudson 历史精选 T-Mobile / Sprint The Walt Disney Company: An Entertainment Empire - [Business Breakdowns, EP. 101] All-In with Chamath, Jason, Sacks &amp; Friedberg What now with Trevor Noah David-Senra Huberman Lab Diary of a CEO Acquired Business Breakdowns">
   <a href="20261217.html">
     <span class="card-date">12/17</span>
     <span class="card-title">每日播客简报</span>
     <span class="card-action">阅读</span>
   </a>
 </li>
-<li class="digest-card">
+<li class="digest-card" data-search="12/16 播客简报 2026-12-16 播客简报 2026-12-16 今日更新 Arthur Mensch: Building Mistral, Europe&#x27;s AI Independence and Cyber Threats 历史精选 GitHub Markel: Playing The Long Game - [Business Breakdowns, EP. 102] In Good Company with Nicolai Tangen Acquired Business Breakdowns">
   <a href="20261216.html">
     <span class="card-date">12/16</span>
     <span class="card-title">每日播客简报</span>
@@ -165,6 +180,37 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   </details>
 </section>
 
+<script>
+(() => {
+  const input = document.getElementById('digest-search');
+  if (!input) return;
+  const status = document.getElementById('digest-search-status');
+  const cards = Array.from(document.querySelectorAll('.digest-card'));
+  const older = document.querySelector('.older-digests details');
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let matched = 0;
+    let olderMatched = 0;
+    for (const card of cards) {
+      const hay = `${card.textContent || ''} ${card.dataset.search || ''}`.toLowerCase();
+      const show = !q || hay.includes(q);
+      card.hidden = !show;
+      if (show) {
+        matched += 1;
+        if (older && older.contains(card)) olderMatched += 1;
+      }
+    }
+    if (older) {
+      if (q && olderMatched > 0) older.open = true;
+      if (!q) older.open = false;
+    }
+    if (status) {
+      status.textContent = q ? `\u5339\u914d ${matched} \u7bc7` : '';
+    }
+  };
+  input.addEventListener('input', apply);
+})();
+</script>
 
   </main>
 </body>

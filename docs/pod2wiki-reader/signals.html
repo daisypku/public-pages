@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102033'/%3E%3Ccircle cx='32' cy='28' r='11' fill='none' stroke='%239fd3cc' stroke-width='4'/%3E%3Cpath d='M20 44c4-4 8-6 12-6s8 2 12 6' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>今日信号</title>
   <style>
-:root { color-scheme: light; --ink:#17202a; --muted:#687385; --line:#dfe5ec; --paper:#fff; --canvas:#f3f6f8; --accent:#0b57d0; --green:#0f766e; }
+:root { color-scheme: light; --ink:#17202a; --muted:#687385; --line:#dfe5ec; --paper:#fff; --canvas:#f3f6f8; --accent:#0b57d0; --green:#0f766e; --navy:#102033; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.65; color:var(--ink); background:linear-gradient(180deg,#eef4f7 0,rgba(238,244,247,0) 360px),var(--canvas); }
 a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
@@ -16,6 +17,15 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .hero h1 { margin:0; max-width:760px; font-size:4.4rem; line-height:.98; letter-spacing:0; }
 .lede { max-width:650px; margin:22px 0 0; color:var(--muted); font-size:1.1rem; }
 .hero-link { margin-top:18px; font-weight:800; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.hero-btn { display:inline-flex; align-items:center; padding:9px 15px; border-radius:7px; background:var(--navy); color:#fff; font-size:.94rem; font-weight:750; border:1px solid var(--navy); }
+.hero-btn:hover { text-decoration:none; opacity:.92; }
+.hero-btn-secondary { background:var(--paper); color:var(--navy); border-color:#c6d1dc; }
+.hero-btn-secondary:hover { border-color:var(--navy); }
+.index-search { display:flex; align-items:center; gap:12px; margin-top:26px; }
+.index-search input { flex:1; min-width:0; padding:11px 14px; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px rgba(23,32,42,.04); }
+.index-search input:focus { outline:2px solid rgba(11,87,208,.22); border-color:var(--accent); }
+.search-status { color:var(--muted); font-size:.88rem; white-space:nowrap; }
 .hero-art { margin:0; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 18px 40px rgba(23,32,42,.1); }
 .hero-art img, .article-postcard img { width:100%; height:100%; display:block; object-fit:cover; }
 .article-postcard { margin:0 0 34px; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:#eef4f7; }
@@ -27,6 +37,7 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .older-digests .cards { margin-top:4px; }
 .older-count { color:var(--muted); font-size:.88rem; font-weight:500; }
 .digest-card { margin:0; }
+.digest-card[hidden] { display:none; }
 .digest-card a { min-height:92px; display:grid; grid-template-columns:150px 1fr auto; gap:20px; align-items:center; padding:20px 22px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 10px 28px rgba(23,32,42,.05); }
 .digest-card a:hover { text-decoration:none; border-color:#b9c7d8; transform:translateY(-1px); }
 .card-date { color:var(--green); font-weight:700; font-variant-numeric:tabular-nums; }
@@ -38,16 +49,31 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .article-page h2 { font-size:1.25rem; margin:42px 0 12px; padding-top:18px; border-top:1px solid var(--line); }
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
-@media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} }
+@media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
 
 .signal-hero { padding:42px 0 28px; border-bottom:1px solid var(--line); }
 .signal-hero h1 { margin:0; font-size:4rem; line-height:1; }
+.lane-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.lane-chip { display:inline-flex; align-items:center; gap:7px; padding:5px 11px; border:1px solid var(--line); border-radius:999px; background:var(--paper); font-size:.84rem; color:var(--muted); }
+.lane-chip b { color:var(--ink); font-weight:750; }
+.lane-chip em { font-style:normal; color:var(--green); font-weight:800; font-variant-numeric:tabular-nums; }
+.radar-section { margin-top:34px; }
+.radar-heading { display:block; }
+.radar-grid { margin-top:16px; }
 .signal-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:28px; align-items:start; }
 .signal-panel { min-width:0; }
+.signal-panel h3 { margin:0; font-size:1.12rem; }
 .signal-card { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin:0 0 12px; box-shadow:0 10px 28px rgba(23,32,42,.05); }
 .signal-card h3 { margin:4px 0 8px; font-size:1.05rem; line-height:1.35; }
 .signal-card p { margin:8px 0; color:#243241; }
-.signal-meta, .authors, .signal-generated { color:var(--muted); font-size:.9rem; }
+.signal-meta, .authors, .signal-generated { color:var(--muted); font-size:.88rem; }
+.evidence-pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0 4px; }
+.pill-label { font-size:.76rem; font-weight:800; color:var(--muted); text-transform:uppercase; }
+.metric-pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#edf4f2; color:var(--green); font-size:.78rem; font-weight:750; font-variant-numeric:tabular-nums; }
+.repo-pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#eef4ff; color:var(--accent); font-size:.78rem; font-weight:750; }
+.claim-callout, .caveat-callout { margin:8px 0 4px; padding:7px 10px; border-radius:6px; font-size:.86rem; line-height:1.5; }
+.claim-callout { background:#f2f7f6; border-left:3px solid var(--green); }
+.caveat-callout { background:#fff7ed; border-left:3px solid #c2410c; color:#7c2d12; }
 .source-link { display:inline-block; margin-top:4px; font-weight:800; }
 .badge { display:inline-block; margin-left:6px; padding:1px 7px; border:1px solid var(--line); border-radius:999px; color:var(--green); font-size:.78rem; }
 .empty-note { color:var(--muted); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px 20px; }
@@ -64,8 +90,433 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
 <section class="signal-hero">
   <p class="kicker">Signals</p>
   <h1>今日信号</h1>
-  <p class="lede">把社媒观点和论文雷达单独放在这里，作为播客简报之外的轻量信息流。</p>
-  <p class="hero-link"><a href="map.html">返回播客知识实验室</a></p>
+  <p class="lede">覆盖社媒观点、arXiv 论文、独立技术博客、Hacker News 和 GitHub 开源代码，与播客简报交叉印证。</p>
+  <p class="hero-link hero-actions"><a class="hero-btn hero-btn-secondary" href="index.html">返回简报</a><a class="hero-btn" href="map.html">返回播客知识实验室</a></p>
+  <div class="lane-strip"><span class="lane-chip"><b>arXiv 论文</b><em>12</em></span><span class="lane-chip"><b>独立博客</b><em>17</em></span><span class="lane-chip"><b>Hacker News</b><em>20</em></span><span class="lane-chip"><b>GitHub 代码</b><em>15</em></span><span class="lane-chip"><b>社媒 X</b><em>0</em></span><span class="lane-chip"><b>新博客候选</b><em>11</em></span></div>
+</section>
+
+<section class="radar-section">
+  <div class="section-heading radar-heading"><p class="kicker">Independent AI Radar</p><h2>独立博客 · Hacker News · 开源代码</h2></div>
+  <section class="signal-grid radar-grid">
+    <section class="signal-panel">
+      <div class="section-heading"><h3>独立技术博客与工程文章</h3></div>
+      
+<article class="signal-card">
+  <div class="signal-meta">Simon Willison / builder / simonwillison.net / 2026-12-30 </div>
+  <h3>Jarvis</h3>
+  <p>Using OpenAI&#x27;s Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I&#x27;ve ever had. Tags: generative-ai , openai , 3d-printing , ai , llms</p>
+  
+  <a class="source-link" href="https://simonwillison.net/2026/Dec/30/jarvis/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Simon Willison / builder / simonwillison.net / 2026-12-30 </div>
+  <h3>Quoting Amos Wenger</h3>
+  <p>I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. For me, it feels like I’ve graduated to a new level of agency. I never wanted to b…</p>
+  
+  <a class="source-link" href="https://simonwillison.net/2026/Dec/30/amos-wenger/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Latent Space / analyst / latent.space / 2026-12-29 </div>
+  <h3>The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram</h3>
+  <p>You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, bui...</p>
+  
+  <a class="source-link" href="https://latent.space/p/dailygram/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Interconnects / analyst / interconnects.ai / 2026-12-29 </div>
+  <h3>2026 Interconnects year in review</h3>
+  <p>Four years writing every week about AI.</p>
+  
+  <a class="source-link" href="https://www.interconnects.ai/p/2026-interconnects-year-in-review">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Simon Willison / builder / simonwillison.net / 2026-12-29 </div>
+  <h3>Datasette video advent calendar retrospective</h3>
+  <p>From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here&#x27;s a retrospective on the Datasette advent calendar project. Project goals Big featur…</p>
+  <div class="evidence-pills"><span class="pill-label">复现</span><a class="repo-pill" href="https://github.com/simonw/datasette-graphql">代码/权重</a><a class="repo-pill" href="https://github.com/datasette/datasette-paper">代码/权重</a></div>
+<p class="claim-callout"><strong>关键判断：</strong>Here&#x27;s the starter prompt from the first time I used Codex for a video edit: In ~/Dropbox/Presentations/2026/advent/day15 edit Day 15 Fly Sprites.mp4 - use the .srt to help start the process This is…</p>
+<p class="caveat-callout"><strong>局限/提示：</strong>Claude Opus 5.6 doesn&#x27;t accept audio input, but it can still do a surprisingly good job of editing.</p>
+  <a class="source-link" href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Latent Space / analyst / latent.space / 2026-12-29 </div>
+  <h3>[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion</h3>
+  <p>December 28, 2026 — Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.</p>
+  
+  <a class="source-link" href="https://latent.space/p/ainews-declaude/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Latent Space / analyst / latent.space / 2026-12-28 </div>
+  <h3>AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds</h3>
+  <p>In 2026, AI songs went viral and AI microdramas topped viewing charts, while video models generated worlds you can explore in real time.</p>
+  
+  <a class="source-link" href="https://latent.space/p/ai-media-2026/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Google DeepMind Blog / lab / deepmind.google / 2026-12-27 </div>
+  <h3>Dedicated cryptanalysis safeguards for Gemini</h3>
+  <p>Dedicated cryptanalysis safeguards for Gemini</p>
+  
+  <a class="source-link" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Simon Willison / builder / simonwillison.net / 2026-12-27 </div>
+  <h3>Publishing Git repos with a static site generator</h3>
+  <p>Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git&#x27;s &quot; dumb protocol &quot;, which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags:…</p>
+  
+  <a class="source-link" href="https://simonwillison.net/2026/Dec/27/git-repos-static/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Latent Space / analyst / latent.space / 2026-12-26 </div>
+  <h3>Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO</h3>
+  <p>Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...</p>
+  
+  <a class="source-link" href="https://latent.space/p/goodfire-2/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Eugene Yan / builder / eugeneyan.com / 2026-12-26 </div>
+  <h3>2026 Year in Review</h3>
+  <p>Our first child, a new job at Anthropic, no more braces, and a bigger apartment.</p>
+  
+  <a class="source-link" href="https://eugeneyan.com/writing/2026-review">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">OpenAI News / lab / openai.com / 2026-12-23 <span class="badge">近期精选</span></div>
+  <h3>Animating worlds</h3>
+  <p>A deeper preview of how artists can use AI to create and refine fully editable animations.</p>
+  
+  <a class="source-link" href="https://openai.com/index/animating-worlds">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Sebastian Raschka / researcher / magazine.sebastianraschka.com / 2026-12-21 <span class="badge">近期精选</span></div>
+  <h3>Is It Still Worth Learning to Code in the Age of AI?</h3>
+  <p>I was recently a guest at a book club that was reading my book Build a Reasoning Model (From Scratch). One of the readers asked me, “Is it still worth learning to code?”</p>
+  <p class="claim-callout"><strong>关键判断：</strong>I was recently a guest at a book club that was reading my book Build a Reasoning Model (From Scratch).</p>
+  <a class="source-link" href="https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Hugging Face Blog / lab / huggingface.co / 2026-12-18 <span class="badge">近期精选</span></div>
+  <h3>The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</h3>
+  <p>The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</p>
+  
+  <a class="source-link" href="https://huggingface.co/blog/qwen4-harness-adapters">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Hamel Husain / builder / hamel.dev / 2026-12-17 <span class="badge">近期精选</span></div>
+  <h3>Lies, Damned Lies, and AI Benchmarks</h3>
+  <p>Background Over the past few months, we’ve been investigating public AI benchmarks. Public benchmarks have an outsized influence on AI spending and public perception of who is leading the AI race. For example, you’ve probably seen charts like this whenever a new model is published: Click image to enlarge. The above ch…</p>
+  <div class="evidence-pills"><span class="pill-label">复现</span><a class="repo-pill" href="https://github.com/ai-evals-course/evals-skills">代码/权重</a><a class="repo-pill" href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces">代码/权重</a></div>
+<p class="claim-callout"><strong>关键判断：</strong>5 and 5 5 and 9 Checks whether each key number appears anywhere in the prediction without tracking duplicates or order.</p>
+<p class="caveat-callout"><strong>局限/提示：</strong>HTML) rather than content, and overfitting to the benchmark with post-processing that has nothing to do with OCR quality.</p>
+  <a class="source-link" href="https://hamel.dev/blog/posts/benchmarks/">阅读原文</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">Lilian Weng / researcher / lilianweng.github.io / 2026-07-04 <span class="badge">近期精选</span></div>
+  <h3>Harness Engineering for Self-Improvement</h3>
+  <p>The concept of recursive self-improvement (RSI) dates back to I. J. Good (1965) , where he defined an “ultraintelligent machine” as a system that can surpass humans in all intellectual activities and design better machines to improve itself. Yudkowsky (2008) used the phrase “recursive self-improvement” for a specific…</p>
+  <p class="claim-callout"><strong>关键判断：</strong>Good (1965) , where he defined an “ultraintelligent machine” as a system that can surpass humans in all intellectual activities and design better machines to improve itself.</p>
+  <a class="source-link" href="https://lilianweng.github.io/posts/2026-07-04-harness/">阅读原文</a>
+</article>
+    </section>
+    <section class="signal-panel">
+      <div class="section-heading"><h3>Hacker News 热度雷达</h3></div>
+      
+<article class="signal-card">
+  <div class="signal-meta">1902 pts / 1373 评 / news.ycombinator.com</div>
+  <h3>Tell HN: Everyone is building something and no one is using anything</h3>
+  <p>We have a serious supply and demand problem in software right now. There are thousands of amazing non &quot;fire and forget slop&quot; projects being released every single day but no one is actually installing and using any of it. Every person that…</p>
+  
+  <div class="cross-links"><a class="source-link" href="https://news.ycombinator.com/item?id=51061881">原文</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">2014 pts / 745 评 / semafor.com</div>
+  <h3>Open-source AI backers are organizing for a Washington fight</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51027595">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">1287 pts / 760 评 / vectorwire.ai</div>
+  <h3>Jensen Huang says Nvidia will now be a frontier AI model company</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51036170">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">1092 pts / 764 评 / support.claude.com</div>
+  <h3>Removing a fraud prevention test from Claude</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51097445">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">1206 pts / 476 评 / epoch.ai</div>
+  <h3>Frontier AI arrives in laptop-sized open models approximately 11 months later</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51062875">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">1132 pts / 384 评 / github.com</div>
+  <h3>Check if Claude Desktop&#x27;s hidden device check ran on your computer</h3>
+  
+  <div class="evidence-pills"><span class="pill-label">复现</span><a class="repo-pill" href="https://github.com/LayoutXML/Umber-Finch-check">代码/权重</a></div>
+  <div class="cross-links"><a class="source-link" href="https://github.com/LayoutXML/Umber-Finch-check">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51093851">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">927 pts / 413 评 / twitter.com</div>
+  <h3>I&#x27;m starting to feel like I need a lawyer present when talking to Claude</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://twitter.com/dennisivy11/status/2137618379943084101">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51104148">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">877 pts / 415 评 / fredgao.com</div>
+  <h3>The Mind of a DeepSeek Engineer</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51093131">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">703 pts / 405 评 / notebookcheck.net</div>
+  <h3>Sony updates PlayStation privacy policy with AI rules users can&#x27;t opt out of</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51102198">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">541 pts / 444 评 / news.ycombinator.com</div>
+  <h3>Ask HN: Will &quot;AI Safety and Guardrails&quot; ultimately lead us to a dystopia?</h3>
+  <p>I suspect that within a decade or two, AI could very well become the primary interface we have with technology. All desktop programs, mobile apps, and most of the web will be subsumed by the direct use of AI for everything. AI will become…</p>
+  
+  <div class="cross-links"><a class="source-link" href="https://news.ycombinator.com/item?id=51020354">原文</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">666 pts / 302 评 / osano.ai</div>
+  <h3>Why Anthropic is a bad company</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://osano.ai/words/anthropic-is-evil">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51107845">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">641 pts / 254 评 / theverge.com</div>
+  <h3>Anthropic removes Claude feature that silently scanned your devices</h3>
+  <p>https://www.axios.com/2026/12/29/anthropic-backlash-claude-s...</p>
+  
+  <div class="cross-links"><a class="source-link" href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51101985">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">580 pts / 280 评 / nippon.com</div>
+  <h3>Japan&#x27;s word of the year is &#x27;gyurareru&#x27;, a term for losing your job to AI</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://www.nippon.com/en/articles/-/58275">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51072023">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">437 pts / 345 评 / epoch.ai</div>
+  <h3>Nvidia&#x27;s AI chips use 6–9% of world EUV capacity, up from 1% in 2023</h3>
+  
+  
+  <div class="cross-links"><a class="source-link" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">原文</a><a class="source-link" href="https://news.ycombinator.com/item?id=51073598">HN 讨论</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">241 pts / 395 评 / news.ycombinator.com</div>
+  <h3>Ask HN: How are you hoping to build a business in the AI era?</h3>
+  <p>Just scanning the front-page this morning, and it&#x27;s a lot of talk about it being an end of an era, the start of AI built everything that no-one uses... What is the solution for the solo hacker out there?</p>
+  
+  <div class="cross-links"><a class="source-link" href="https://news.ycombinator.com/item?id=51063812">原文</a></div>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">361 pts / 335 评 / news.ycombinator.com</div>
+  <h3>Ask HN: What is with the whole stop reading code posts?</h3>
+  <p>TLDR; Code is the most precise behavior specification of a program. Natural language does not offer a precise substitute. Even if we don’t write code, reading code produces the best mental model of what is going on. The past 6 months has b…</p>
+  <p class="caveat-callout"><strong>局限/提示：</strong>Natural language does not offer a precise substitute.</p>
+  <div class="cross-links"><a class="source-link" href="https://news.ycombinator.com/item?id=51063238">原文</a></div>
+</article>
+    </section>
+  </section>
+  <section class="signal-grid radar-grid">
+    <section class="signal-panel">
+      <div class="section-heading"><h3>GitHub 开源代码与可复现产物</h3></div>
+      
+<article class="signal-card">
+  <div class="signal-meta">331841 ★ / JavaScript <span class="badge">ai-agents</span><span class="badge">anthropic</span><span class="badge">claude</span><span class="badge">claude-code</span></div>
+  <h3>affaan-m/ECC</h3>
+  <p>The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</p>
+  <a class="source-link" href="https://github.com/affaan-m/ECC">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">277661 ★ / Python <span class="badge">ai</span><span class="badge">ai-agent</span><span class="badge">ai-agents</span><span class="badge">anthropic</span></div>
+  <h3>NousResearch/hermes-agent</h3>
+  <p>The agent that grows with you</p>
+  <a class="source-link" href="https://github.com/NousResearch/hermes-agent">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">225611 ★ / TypeScript <span class="badge">ai</span><span class="badge">ai-agents</span><span class="badge">ai-crawler</span><span class="badge">ai-scraping</span></div>
+  <h3>firecrawl/firecrawl</h3>
+  <p>Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</p>
+  <a class="source-link" href="https://github.com/firecrawl/firecrawl">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">163964 ★ / Python <span class="badge">agent</span><span class="badge">agentic-ai</span><span class="badge">agentic-framework</span><span class="badge">agentic-workflow</span></div>
+  <h3>langgenius/dify</h3>
+  <p>Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.</p>
+  <a class="source-link" href="https://github.com/langgenius/dify">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">151339 ★ / Python <span class="badge">agents</span><span class="badge">ai</span><span class="badge">ai-agents</span><span class="badge">anthropic</span></div>
+  <h3>langchain-ai/langchain</h3>
+  <p>The agent engineering platform.</p>
+  <a class="source-link" href="https://github.com/langchain-ai/langchain">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">149954 ★ / Python <span class="badge">agents</span><span class="badge">llms</span><span class="badge">python</span><span class="badge">rag</span></div>
+  <h3>Shubhamsaboo/awesome-llm-apps</h3>
+  <p>100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.</p>
+  <a class="source-link" href="https://github.com/Shubhamsaboo/awesome-llm-apps">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">130554 ★ / TypeScript </div>
+  <h3>earendil-works/pi</h3>
+  <p>AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI</p>
+  <a class="source-link" href="https://github.com/earendil-works/pi">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">129488 ★ / Go <span class="badge">ai</span><span class="badge">anthropic</span><span class="badge">caveman</span><span class="badge">claude</span></div>
+  <h3>JuliusBrussee/caveman</h3>
+  <p>why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.</p>
+  <a class="source-link" href="https://github.com/JuliusBrussee/caveman">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">127899 ★ / TypeScript <span class="badge">agent</span><span class="badge">finance</span><span class="badge">investment</span><span class="badge">llm</span></div>
+  <h3>TauricResearch/TradingAgents</h3>
+  <p>TradingAgents: Towards Agentic Finance Research</p>
+  <a class="source-link" href="https://github.com/TauricResearch/TradingAgents">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">125373 ★ / TypeScript <span class="badge">acpx</span><span class="badge">agent-orchestration</span><span class="badge">agent-skills</span><span class="badge">agentic-ai</span></div>
+  <h3>paperclipai/paperclip</h3>
+  <p>The open-source app everyone uses to manage agents at work</p>
+  <a class="source-link" href="https://github.com/paperclipai/paperclip">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">124668 ★ / Python <span class="badge">ai-agents</span><span class="badge">ai-tools</span><span class="badge">browser-agent</span><span class="badge">browser-automation</span></div>
+  <h3>browser-use/browser-use</h3>
+  <p>Stealth browser infrastructure for AI agents.</p>
+  <a class="source-link" href="https://github.com/browser-use/browser-use">打开 GitHub 仓库</a>
+</article>
+
+<article class="signal-card">
+  <div class="signal-meta">115528 ★ / JavaScript <span class="badge">agent-skills</span><span class="badge">ai-agents</span><span class="badge">architecture-diagram</span><span class="badge">claude-code</span></div>
+  <h3>tt-a1i/archify</h3>
+  <p>Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.</p>
+  <a class="source-link" href="https://github.com/tt-a1i/archify">打开 GitHub 仓库</a>
+</article>
+    </section>
+    <section class="signal-panel">
+      <div class="section-heading"><h3>待关注作者 / 新博客雷达</h3></div>
+      
+<article class="signal-card candidate-card">
+  <div class="signal-meta">semafor.com / score 10 / 出现 1 次 / 实证 1 </div>
+  <p>Open-source AI backers are organizing for a Washington fight</p>
+  <a class="source-link" href="https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">vectorwire.ai / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Jensen Huang says Nvidia will now be a frontier AI model company</p>
+  <a class="source-link" href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">epoch.ai / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Frontier AI arrives in laptop-sized open models approximately 11 months later</p>
+  <a class="source-link" href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">support.claude.com / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Removing a fraud prevention test from Claude</p>
+  <a class="source-link" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">fredgao.com / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>The Mind of a DeepSeek Engineer</p>
+  <a class="source-link" href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">notebookcheck.net / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Sony updates PlayStation privacy policy with AI rules users can&#x27;t opt out of</p>
+  <a class="source-link" href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">osano.ai / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Why Anthropic is a bad company</p>
+  <a class="source-link" href="https://osano.ai/words/anthropic-is-evil">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">nippon.com / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Japan&#x27;s word of the year is &#x27;gyurareru&#x27;, a term for losing your job to AI</p>
+  <a class="source-link" href="https://www.nippon.com/en/articles/-/58275">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">adriankrebs.ch / score 8 / 出现 1 次 / 实证 0 </div>
+  <p>Show HN: Tracking HN sentiment on AI labs and their models</p>
+  <a class="source-link" href="https://www.adriankrebs.ch/hn-lab-sentiment/">查看样例文章</a>
+</article>
+
+<article class="signal-card candidate-card">
+  <div class="signal-meta">emeraldbook.org / score 7 / 出现 1 次 / 实证 0 </div>
+  <p>Every &quot;rogue AI&quot; incident was prompted to go rogue</p>
+  <a class="source-link" href="https://emeraldbook.org/news/dec-2526-2/">查看样例文章</a>
+</article>
+    </section>
+  </section>
 </section>
 
 <section class="signal-analysis">
@@ -166,6 +617,8 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>PlayCraft: Designing Engaging Games from Agent Play Experience</h3>
   <p class="authors">Weihao Cheng</p>
   <p>Recent AI agents can generate playable games, but these games are not necessarily engaging.</p>
+  <p class="claim-callout"><strong>关键判断：</strong>It estimates player abilities, predicts performance at different proficiency levels, and compares those predictions with a target learning progression.</p>
+<p class="caveat-callout"><strong>局限/提示：</strong>Mastery is a key source of engagement, yet designing for it requires extensive human play and tuning.</p>
   <a class="source-link" href="https://arxiv.org/abs/2611.26624v1">arXiv</a>
 </article>
 
@@ -174,6 +627,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming</h3>
   <p class="authors">Jinbin Luo, Xiaozhe Yao, Shang Yang, Zhijian Liu, Song Han, Qinghao Hu</p>
   <p>Hybrid architectures have become mainstream among open-weight language models.</p>
+  
   <a class="source-link" href="https://arxiv.org/abs/2611.26619v1">arXiv</a>
 </article>
 
@@ -182,6 +636,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control</h3>
   <p class="authors">Yiyang Du, Yuxuan Kuang, Qitao Zhao, Yixuan Wang, Zhanqiu Guo, Yi Xu</p>
   <p>Frontier multimodal language agents such as GPT-6 Astra have demonstrated strong capabilities in controlling robots directly via low-level numerical actions without high-level primitives.</p>
+  <p class="caveat-callout"><strong>局限/提示：</strong>However, existing benchmarks report only episode-level success rates, which show neither how these agents succeed nor where they fail.</p>
   <a class="source-link" href="https://arxiv.org/abs/2611.26613v1">arXiv</a>
 </article>
 
@@ -190,6 +645,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research</h3>
   <p class="authors">Amine Lbath, Manan Suri, Aurelien Delaitre, Vadim Okun, Massih-Reza Amini, Dinesh Manocha</p>
   <p>LLM-based agents are becoming increasingly capable at discovering, validating and patching vulnerabilities in real software, and vendors and researchers report that this is already changing how vulnerabilities are found...</p>
+  <p class="caveat-callout"><strong>局限/提示：</strong>These claims, however, are scattered across papers, vendor reports and disclosures and are rarely comparable.</p>
   <a class="source-link" href="https://arxiv.org/abs/2611.26601v1">arXiv</a>
 </article>
 
@@ -198,6 +654,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>A Tutorial on Complementarity-Based Contact Models for Robotics</h3>
   <p class="authors">Onur Beker, A. René Geist, Michael Posa, Marc Toussaint, Justin Carpentier, Georg Martius</p>
   <p>Simulating rigid-body dynamics with contact is fundamental to robotics, from motion synthesis and control to mechanism design.</p>
+  <p class="caveat-callout"><strong>局限/提示：</strong>To the best of our knowledge, a self-contained pedagogical treatment for robotics, bringing these formulations and their solvers together with complete derivations and a unified n…</p>
   <a class="source-link" href="https://arxiv.org/abs/2611.26600v1">arXiv</a>
 </article>
 
@@ -206,6 +663,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>Active Feature Acquisition by Distilling an Oracle Teacher</h3>
   <p class="authors">Yang Meng, Zixin Ding, Robert L. Grossman, Yuxin Chen</p>
   <p>Acquiring every feature of an instance is often costly: a measurement can carry a monetary price, a time delay, or a privacy cost.</p>
+  <p class="claim-callout"><strong>关键判断：</strong>At training time the label and the unobserved feature values are available, and together they determine the teacher in closed form: an oracle that ranks every candidate by its effect on the downstrea…</p>
   <a class="source-link" href="https://arxiv.org/abs/2611.26598v1">arXiv</a>
 </article>
 
@@ -214,6 +672,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>PGX: Physically Grounded Execution for Long-Horizon Humanoid Loco-Manipulation</h3>
   <p class="authors">Kai Lu, Chenyang Ma, Ioannis Havoutis</p>
   <p>Robotic vision-language-action (VLA) models can execute diverse individual manipulation skills, yet they still struggle with long-horizon loco-manipulation tasks, where temporal structure, skills, and precision are tigh...</p>
+  
   <a class="source-link" href="https://arxiv.org/abs/2611.26596v1">arXiv</a>
 </article>
 
@@ -222,6 +681,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>Realized versus Population Reliability: Anytime-Valid Self-Consistency Certification under Correlated Reasoning</h3>
   <p class="authors">Terence D. Agbeyegbe, Toneukarin G. Agbeyegbe</p>
   <p>Self-consistency certification treats repeated sampling from a language model as sequential evidence accumulation and stops when an anytime-valid e-process crosses a threshold, guaranteeing finite-sample Type I error co...</p>
+  
   <a class="source-link" href="https://arxiv.org/abs/2611.26592v1">arXiv</a>
 </article>
 
@@ -230,6 +690,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>Probing the &quot;Conscious&quot; Mind: Selective Access and Global Workspace in Vision-Language Models</h3>
   <p class="authors">Jiahao Huang, Jun Wang</p>
   <p>Vision-language models (VLMs) integrate visual and textual information, but their outputs do not reveal internal concept representations.</p>
+  
   <a class="source-link" href="https://arxiv.org/abs/2611.26590v1">arXiv</a>
 </article>
 
@@ -238,6 +699,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>Verify the Verifier: Specification-Grounded LLM Cross-Checking for Bugs That Escape UVM Scoreboards</h3>
   <p class="authors">Ana E. Sanchez Villalobos, Michael D. Quinn, Aakash Tyagi, Minh D. Luu, David Kebo Houngninou</p>
   <p>A passing UVM regression shows the design agrees with the reference model on what the scoreboard checks, not that it meets the specification.</p>
+  
   <a class="source-link" href="https://arxiv.org/abs/2611.26588v1">arXiv</a>
 </article>
 
@@ -246,6 +708,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>ProtoDiffusion: Token-per-Layer Generative Modeling of Multi-Layer Images</h3>
   <p class="authors">Adrià Ciurana Lanau, Harleen Hanspal, Lusine Abrahamyan, Emilio Tylson Baixauli, Yu Cao, Danai Triantafyllidou</p>
   <p>Graphic designs are ordered compositions of RGBA layers whose separation enables selection, movement, and reuse.</p>
+  
   <a class="source-link" href="https://arxiv.org/abs/2611.26586v1">arXiv</a>
 </article>
 
@@ -254,6 +717,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
   <h3>Represented but misread: Post-training changes how language models read out what they represent</h3>
   <p class="authors">Jochen Laubrock</p>
   <p>Does post-training change what a language model represents, or how this representation is read out into an answer?</p>
+  <p class="caveat-callout"><strong>局限/提示：</strong>In two models with stage-wise checkpoints, the change occurred during supervised fine-tuning, model stitching implicated the early layers, and from mid-depth on internal states at…</p>
   <a class="source-link" href="https://arxiv.org/abs/2611.26584v1">arXiv</a>
 </article>
   </section>
@@ -265,7 +729,7 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
 <li>No arXiv papers matched the lookback window; used latest relevant papers instead.</li></ul>
 </section>
 
-<p class="signal-generated">更新时间：2026-11-21T19:36:10.092745+00:00</p>
+<p class="signal-generated">更新时间：2026-12-30T05:31:30.985863+00:00</p>
 
   </main>
 </body>
