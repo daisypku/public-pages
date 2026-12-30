@@ -50,28 +50,43 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
-<p class="page-date">7/10</p>
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
+
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
 </figure>
 <h1>播客简报 2026-07-10</h1>
 <h2 id="今日更新">今日更新</h2>
 <h3 id="travel-through-the-lens-of-ai-with-with-booking-com-ceo-glenn-fogel">Travel Through the Lens of AI with with Booking.com CEO Glenn Fogel</h3>
-<p>来源：No Priors</p>
-<p>原链接：Audio URL: <a href="https://traffic.megaphone.fm/PDP8517369630.mp3">https://traffic.megaphone.fm/PDP8517369630.mp3</a></p>
-<p>状态：已读完整音频 transcript</p>
-<p>这期播客深入探讨了Booking Holdings首席执行官格伦·福格尔（Glenn Fogel）在科技浪潮中，如何以长期主义和持续创新的视角，看待企业发展、竞争优势以及人工智能对旅游业的深远影响。它适合所有关注科技与商业融合、企业战略转型以及旅游行业未来发展的中文读者。</p>
+<span class="episode-meta">来源：No Priors</span>
+<span class="episode-meta">状态：已读完整音频 transcript</span>
+<p class="episode-lead">这期播客深入探讨了Booking Holdings首席执行官格伦·福格尔（Glenn Fogel）在科技浪潮中，如何以长期主义和持续创新的视角，看待企业发展、竞争优势以及人工智能对旅游业的深远影响。它适合所有关注科技与商业融合、企业战略转型以及旅游行业未来发展的中文读者。</p>
 <ul>
-<li>1. 个人职业生涯与Priceline的逆袭之路：格伦·福格尔的职业生涯充满转折。他拥有沃顿商学院金融学位和哈佛法学院背景，早期曾从事IT和华尔街投行工作，甚至经历过被解雇的低谷，这段经历深刻影响了他对员工的同理心。1999年，在互联网泡沫鼎盛时期，他加入了Priceline，担任企业发展职务。然而，不久后泡沫破裂，Priceline市值从上市初的300亿美元迅速跌至数亿美元，股价一度低至1美元。面对退市风险，公司通过反向拆股等措施艰难求生。福格尔选择坚守，并见证了Priceline（后更名为Booking Holdings）从濒临破产到市值最高达1800亿美元的惊人逆袭，股价在二十多年间翻了上千倍。这段经历塑造了他对市场波动和长期价值的深刻理解。</li>
-<li>2. “护城河”的幻象与持续创新的核心：福格尔明确指出，在当今快速变化的商业环境中，所谓的“护城河”并不存在。他认为，任何竞争优势都可能在明天消失，因为创新永无止境。企业长期生存和发展的唯一途径是不断开发新服务、新方法，持续提升客户体验。Booking Holdings的核心使命是更好地服务其两类客户：旅行者和合作伙伴。这意味着公司必须时刻关注客户需求，思考如何让旅行预订更便捷、更便宜、更优质。对于那些试图进入旅游行业的初创公司，福格尔警告说，如果不能深刻理解这个行业的复杂性，盲目投入资本将面临巨大风险。</li>
-<li>3. AI浪潮与互联网泡沫的异同及启示：福格尔将当前的AI热潮与90年代末的互联网泡沫进行了对比。他观察到两者有诸多相似之处：对技术的极度乐观、大量新公司的涌现、以及许多公司在缺乏实际营收的情况下获得极高估值。他预测，就像互联网泡沫时期一样，AI领域也将出现大量失败者，许多投资者将蒙受损失。然而，他也强调，这种投机性繁荣往往能催生巨大的创新和真正的价值创造。对于创业者和CEO而言，关键在于明确自身动机：是为了创造有意义的产品和价值，还是仅仅为了快速套现。他认为，在决定是继续发展还是寻求出售时，应基于对公司未来潜力的信心和个人的人生目标做出选择。</li>
-<li>4. AI在旅游业中的定位：赋能而非颠覆：外界曾一度认为AI，特别是大型语言模型，将轻易颠覆传统旅游公司，导致Booking等公司的股价受到冲击。然而，当OpenAI取消了ChatGPT内的旅游预订功能时，Booking的股价反而上涨了8%，这印证了旅游业的复杂性并非AI能轻易攻克。福格尔认为，AI并非要取代旅游公司，而是一个“令人难以置信的有利工具”，能够帮助Booking更高效、更经济、更优质地实现其使命。他强调，AI的价值在于提升现有业务流程，为旅行者提供更好的信息和体验，并为合作伙伴创造更多价值，而非简单地取代整个商业模式。</li>
-<li>5. 代理式AI：个性化旅行规划的未来愿景：福格尔对“代理式AI”（Agentic AI）在旅游领域的应用充满期待。他指出，旅行规划，尤其是涉及家庭和多目的地的复杂行程，对许多人来说是件痛苦且耗时的事情，甚至可能引发家庭争执。富裕人群会雇佣旅行顾问，而普通人则往往由伴侣承担。他设想，未来的Booking Holdings将提供高度个性化的AI代理，它们能全面了解用户的偏好和需求，处理无限的排列组合，并迅速规划出最佳行程。更重要的是，这些AI代理甚至能预测并提前解决旅行中可能出现的问题，例如航班延误或机械故障，从而提供无缝的旅行体验。尽管如此，福格尔也强调，用户仍会希望保留一定的“代理权”，对AI的建议进行最终确认。</li>
+<li><strong class="memo-title">1. 个人职业生涯与Priceline的逆袭之路</strong>格伦·福格尔的职业生涯充满转折。他拥有沃顿商学院金融学位和哈佛法学院背景，早期曾从事IT和华尔街投行工作，甚至经历过被解雇的低谷，这段经历深刻影响了他对员工的同理心。1999年，在互联网泡沫鼎盛时期，他加入了Priceline，担任企业发展职务。然而，不久后泡沫破裂，Priceline市值从上市初的300亿美元迅速跌至数亿美元，股价一度低至1美元。面对退市风险，公司通过反向拆股等措施艰难求生。福格尔选择坚守，并见证了Priceline（后更名为Booking Holdings）从濒临破产到市值最高达1800亿美元的惊人逆袭，股价在二十多年间翻了上千倍。这段经历塑造了他对市场波动和长期价值的深刻理解。</li>
+<li><strong class="memo-title">2. “护城河”的幻象与持续创新的核心</strong>福格尔明确指出，在当今快速变化的商业环境中，所谓的“护城河”并不存在。他认为，任何竞争优势都可能在明天消失，因为创新永无止境。企业长期生存和发展的唯一途径是不断开发新服务、新方法，持续提升客户体验。Booking Holdings的核心使命是更好地服务其两类客户：旅行者和合作伙伴。这意味着公司必须时刻关注客户需求，思考如何让旅行预订更便捷、更便宜、更优质。对于那些试图进入旅游行业的初创公司，福格尔警告说，如果不能深刻理解这个行业的复杂性，盲目投入资本将面临巨大风险。</li>
+<li><strong class="memo-title">3. AI浪潮与互联网泡沫的异同及启示</strong>福格尔将当前的AI热潮与90年代末的互联网泡沫进行了对比。他观察到两者有诸多相似之处：对技术的极度乐观、大量新公司的涌现、以及许多公司在缺乏实际营收的情况下获得极高估值。他预测，就像互联网泡沫时期一样，AI领域也将出现大量失败者，许多投资者将蒙受损失。然而，他也强调，这种投机性繁荣往往能催生巨大的创新和真正的价值创造。对于创业者和CEO而言，关键在于明确自身动机：是为了创造有意义的产品和价值，还是仅仅为了快速套现。他认为，在决定是继续发展还是寻求出售时，应基于对公司未来潜力的信心和个人的人生目标做出选择。</li>
+<li><strong class="memo-title">4. AI在旅游业中的定位</strong>赋能而非颠覆：外界曾一度认为AI，特别是大型语言模型，将轻易颠覆传统旅游公司，导致Booking等公司的股价受到冲击。然而，当OpenAI取消了ChatGPT内的旅游预订功能时，Booking的股价反而上涨了8%，这印证了旅游业的复杂性并非AI能轻易攻克。福格尔认为，AI并非要取代旅游公司，而是一个“令人难以置信的有利工具”，能够帮助Booking更高效、更经济、更优质地实现其使命。他强调，AI的价值在于提升现有业务流程，为旅行者提供更好的信息和体验，并为合作伙伴创造更多价值，而非简单地取代整个商业模式。</li>
+<li><strong class="memo-title">5. 代理式AI</strong>个性化旅行规划的未来愿景：福格尔对“代理式AI”（Agentic AI）在旅游领域的应用充满期待。他指出，旅行规划，尤其是涉及家庭和多目的地的复杂行程，对许多人来说是件痛苦且耗时的事情，甚至可能引发家庭争执。富裕人群会雇佣旅行顾问，而普通人则往往由伴侣承担。他设想，未来的Booking Holdings将提供高度个性化的AI代理，它们能全面了解用户的偏好和需求，处理无限的排列组合，并迅速规划出最佳行程。更重要的是，这些AI代理甚至能预测并提前解决旅行中可能出现的问题，例如航班延误或机械故障，从而提供无缝的旅行体验。尽管如此，福格尔也强调，用户仍会希望保留一定的“代理权”，对AI的建议进行最终确认。</li>
 </ul>
     </article>
   </main>

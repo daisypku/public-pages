@@ -50,18 +50,34 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
-<p class="page-date">6/29</p>
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
+<h1 class="page-date">6/29 · 播客简报</h1>
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
 </figure>
 <section class="run-block"><h2 id="170-具身季报-26q2-世界模型大风不停-和不想被贴标签的人">170: 【具身季报 26Q2】世界模型大风不停，和不想被贴标签的人</h2>
-<p>来源：晚点聊 LatePod</p>
-<p>原链接：<a href="https://podcast.latepost.com/170">https://podcast.latepost.com/170</a></p>
+<span class="episode-meta">来源：晚点聊 LatePod</span>
+<a class="origin" href="https://podcast.latepost.com/170">节目原文 ↗</a>
 <p>材料不足：这期需要 transcript 或更完整正文后再做全篇摘要。</p>
 <ul>
 <li>当前只有节目简介或网页正文；这是播客音频，必须获取 transcript 后才算读完整期。</li>

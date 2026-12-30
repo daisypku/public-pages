@@ -50,40 +50,55 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
-<p class="page-date">5/19</p>
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
+<h1 class="page-date">5/19 · 播客简报</h1>
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
 </figure>
 <section class="run-block"><h2 id="ainews-how-to-land-a-job-at-a-frontier-lab-on-pretraining">[AINews] How to land a job at a frontier lab (on Pretraining)</h2>
-<p>来源：Latent Space</p>
-<p>原链接：<a href="https://www.latent.space/p/ainews-how-to-land-a-job-at-a-frontier">https://www.latent.space/p/ainews-how-to-land-a-job-at-a-frontier</a></p>
+<span class="episode-meta">来源：Latent Space</span>
+<a class="origin" href="https://www.latent.space/p/ainews-how-to-land-a-job-at-a-frontier">节目原文 ↗</a>
 <p>这份摘要深入探讨了AI前沿实验室的求职路径、AI Agent的最新发展、模型发布与部署趋势，以及关键研究方向和生态系统动态，适合关注AI技术前沿、职业发展和产业趋势的读者。</p>
 <ul>
-<li>前沿实验室求职核心：Vlad Feinberg指出，LLM工作的最大瓶颈是性能优化，尤其是在内核层面进行抽象逻辑更改以使其可实际运行。掌握内核级调优是进入顶尖实验室最直接的途径，甚至提及了用于内核开发的DSL（领域特定语言）。</li>
-<li>求职实战测试：文章揭示了前沿实验室的实际招聘测试，包括推导Chinchilla定律（针对密集与MoE架构的差异）、用JAX从头编写解决方案，以及为MoE层编写Pallas内核以超越现有性能并解释其加速原因。</li>
-<li>AI Agent走向自动化与生产化：AI Agent基础设施正趋向于可观测性与自动化循环，如LangSmith Engine提供代理的CI/CD循环，自动检测故障并起草修复方案；Cognition推出Devin Auto-Triage作为“第一响应者”处理bug和事件。</li>
-<li>编码Agent的实践模式：行业正趋向于“约束、验证、分解”的Agent开发模式，强调通过严谨的验证面、任务分解和反馈循环来提升Agent质量，而非仅仅依赖提示词的巧妙设计。</li>
-<li>模型发布与排名变化：Cursor发布了Composer 2.5，并披露正通过“SpaceXAI”训练一个计算量增加10倍的更大模型；阿里巴巴的Qwen系列模型（如Qwen3.7 Preview）在Arena榜单上持续攀升，尤其在数学、专家和编码领域表现突出。</li>
+<li><strong class="memo-title">前沿实验室求职核心</strong>Vlad Feinberg指出，LLM工作的最大瓶颈是性能优化，尤其是在内核层面进行抽象逻辑更改以使其可实际运行。掌握内核级调优是进入顶尖实验室最直接的途径，甚至提及了用于内核开发的DSL（领域特定语言）。</li>
+<li><strong class="memo-title">求职实战测试</strong>文章揭示了前沿实验室的实际招聘测试，包括推导Chinchilla定律（针对密集与MoE架构的差异）、用JAX从头编写解决方案，以及为MoE层编写Pallas内核以超越现有性能并解释其加速原因。</li>
+<li><strong class="memo-title">AI Agent走向自动化与生产化</strong>AI Agent基础设施正趋向于可观测性与自动化循环，如LangSmith Engine提供代理的CI/CD循环，自动检测故障并起草修复方案；Cognition推出Devin Auto-Triage作为“第一响应者”处理bug和事件。</li>
+<li><strong class="memo-title">编码Agent的实践模式</strong>行业正趋向于“约束、验证、分解”的Agent开发模式，强调通过严谨的验证面、任务分解和反馈循环来提升Agent质量，而非仅仅依赖提示词的巧妙设计。</li>
+<li><strong class="memo-title">模型发布与排名变化</strong>Cursor发布了Composer 2.5，并披露正通过“SpaceXAI”训练一个计算量增加10倍的更大模型；阿里巴巴的Qwen系列模型（如Qwen3.7 Preview）在Arena榜单上持续攀升，尤其在数学、专家和编码领域表现突出。</li>
 </ul>
 <h2 id="rebuilding-the-american-shipyard">Rebuilding The American Shipyard</h2>
-<p>来源：The a16z Show</p>
-<p>原链接：<a href="https://a16z.simplecast.com/episodes/rebuilding-the-american-shipyard-fSxcCyxZ">https://a16z.simplecast.com/episodes/rebuilding-the-american-shipyard-fSxcCyxZ</a></p>
+<span class="episode-meta">来源：The a16z Show</span>
+<a class="origin" href="https://a16z.simplecast.com/episodes/rebuilding-the-american-shipyard-fSxcCyxZ">节目原文 ↗</a>
 <p>本期节目深入探讨了美国国防工业基地面临的生产瓶颈及其重建策略，对于关注国家安全、工业政策和未来制造业的听众来说，这是一次不容错过的洞察，揭示了现代技术和商业模式如何重塑国防工业。</p>
 <ul>
-<li>核心挑战已从技术创新转向生产能力：美国国防工业基地当前的主要制约因素不再是技术创新，而是生产速度、成本和规模。传统上对单一供应商、低利润和定制化系统的依赖，导致了严重的脆弱性。</li>
-<li>第一性原理设计与自主化是重建关键：重建工业基地需要从第一性原理出发，重新设计舰船系统，充分利用软件、自主化和速度。这不仅能降低材料和劳动力成本，还能实现前所未有的生产效率和规模。</li>
-<li>自主化带来效率飞跃与生命保护：自主化是实现速度和规模的关键。例如，Meradars的建造仅需约5万工时，而一艘驱逐舰则需700-900万工时。自主化通过简化平台设计，大幅减少了人力需求，同时在战场上保护了人类生命。</li>
-<li>重塑劳动力与文化：为了支持海事工业基地，必须重建和再培训劳动力。通过简化舰船设计，使其不再需要15年经验的焊工，像“宜家”组装家具一样，降低入门门槛，并赋予造船工作新的使命感和吸引力。</li>
-<li>政府与私营资本的合作模式：政府应通过激励而非单纯拨款，鼓励传统工业利用自有资金扩大生产，实现现代化。这种模式能提升效率和生产能力，并为新兴公司和传统承包商创造公平竞争环境。</li>
+<li><strong class="memo-title">核心挑战已从技术创新转向生产能力</strong>美国国防工业基地当前的主要制约因素不再是技术创新，而是生产速度、成本和规模。传统上对单一供应商、低利润和定制化系统的依赖，导致了严重的脆弱性。</li>
+<li><strong class="memo-title">第一性原理设计与自主化是重建关键</strong>重建工业基地需要从第一性原理出发，重新设计舰船系统，充分利用软件、自主化和速度。这不仅能降低材料和劳动力成本，还能实现前所未有的生产效率和规模。</li>
+<li><strong class="memo-title">自主化带来效率飞跃与生命保护</strong>自主化是实现速度和规模的关键。例如，Meradars的建造仅需约5万工时，而一艘驱逐舰则需700-900万工时。自主化通过简化平台设计，大幅减少了人力需求，同时在战场上保护了人类生命。</li>
+<li><strong class="memo-title">重塑劳动力与文化</strong>为了支持海事工业基地，必须重建和再培训劳动力。通过简化舰船设计，使其不再需要15年经验的焊工，像“宜家”组装家具一样，降低入门门槛，并赋予造船工作新的使命感和吸引力。</li>
+<li><strong class="memo-title">政府与私营资本的合作模式</strong>政府应通过激励而非单纯拨款，鼓励传统工业利用自有资金扩大生产，实现现代化。这种模式能提升效率和生产能力，并为新兴公司和传统承包商创造公平竞争环境。</li>
 </ul>
 <h2 id="rebuilding-it-from-the-ground-up-for-the-ai-age-serval-s-jake-stauch">Rebuilding IT From the Ground Up for the AI Age: Serval&#x27;s Jake Stauch</h2>
-<p>来源：Sequoia: Training Data</p>
-<p>原链接：</p>
+<span class="episode-meta">来源：Sequoia: Training Data</span>
 <p>本期节目深入探讨了Serval如何利用AI彻底革新企业服务管理，通过AI驱动的自动化，将传统ServiceNow模式下耗时费力的工作流构建和数据维护转变为即时、安全的体验。对于IT领导者、企业软件从业者以及任何对AI在商业自动化中实际应用和挑战感兴趣的人来说，都值得一听。</p>
 <ul>
 <li>Serval的核心使命是利用AI弥合员工理想工作与实际工作之间的差距，通过自动化实现即时、高效的企业服务管理，被定位为“AI原生的ServiceNow”。</li>

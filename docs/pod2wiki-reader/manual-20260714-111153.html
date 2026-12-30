@@ -50,11 +50,27 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
 
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
@@ -62,16 +78,16 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
 <h1>播客简报 2026-07-14</h1>
 <h2 id="今日更新">今日更新</h2>
 <h3 id="rolls-royce-turbines-and-tribulations-colossus">Rolls-Royce: Turbines and Tribulations - Colossus</h3>
-<p>来源：Manual Episode</p>
-<p>原链接：<a href="https://colossus.com/episode/forster-rolls-royce-turbines-and-tribulations/">https://colossus.com/episode/forster-rolls-royce-turbines-and-tribulations/</a></p>
-<p>状态：已读网页 transcript</p>
-<p>这期播客深入剖析了劳斯莱斯（Rolls-Royce）作为一家航空发动机巨头的独特商业模式、历史挑战与未来机遇，特别适合对航空航天、重资产制造业投资以及“剃刀与刀片”商业模式感兴趣的专业投资者和商业分析师。</p>
+<span class="episode-meta">来源：Manual Episode</span>
+<a class="origin" href="https://colossus.com/episode/forster-rolls-royce-turbines-and-tribulations/">节目原文 ↗</a>
+<span class="episode-meta">状态：已读网页 transcript</span>
+<p class="episode-lead">这期播客深入剖析了劳斯莱斯（Rolls-Royce）作为一家航空发动机巨头的独特商业模式、历史挑战与未来机遇，特别适合对航空航天、重资产制造业投资以及“剃刀与刀片”商业模式感兴趣的专业投资者和商业分析师。</p>
 <ul>
-<li>劳斯莱斯的真实面貌与历史沿革：播客开宗明义，澄清了许多人对劳斯莱斯的误解：它并非一家豪华汽车制造商。其汽车业务早在1970年代就已分拆，如今的劳斯莱斯是一家专注于航空发动机、国防和电力系统的工程巨头。公司起源于20世纪初，其DNA中始终流淌着卓越工程的血液。然而，这种对工程的极致追求也曾导致其在商业上陷入困境，甚至在1971年因RB211发动机项目成本超支而被迫国有化，最终促成了汽车业务的剥离。这段历史深刻塑造了劳斯莱斯今日的业务重心和运营哲学，使其成为全球航空航天领域不可或缺的参与者。</li>
-<li>航空发动机的“剃刀与刀片”商业模式：劳斯莱斯的核心盈利模式，尤其是在民用航空发动机领域，被形象地比喻为“剃刀与刀片”。公司通常以接近成本甚至亏损的价格出售发动机（剃刀），但真正的利润来源是随后的长期服务协议（刀片），例如其著名的TotalCare服务。这些协议涵盖了发动机的维护、修理和大修（MRO），周期长达数十年。通过这些服务合同，劳斯莱斯能够从发动机的整个生命周期中持续获取高利润。这种模式与保险业务有异曲同工之处，即通过长期合同锁定未来现金流，并利用其专业技术确保服务质量和盈利能力。理解这一模式是理解劳斯莱斯财务表现的关键。</li>
-<li>宽体机市场的双寡头竞争与劳斯莱斯的定位：在宽体客机发动机市场，劳斯莱斯与通用电气（GE）以及普惠（Pratt &amp; Whitney）形成了事实上的双寡头竞争格局。劳斯莱斯主要专注于宽体飞机发动机，如其Trent系列，这与GE和普惠在窄体机市场也有广泛布局有所不同。这种市场定位意味着劳斯莱斯面临着极高的研发投入、漫长的产品认证周期和激烈的技术竞争。每一次新发动机的开发都是一场巨大的赌注，需要数十亿美元的投资和多年的时间。在这一高度专业化的生态系统中，技术领先和可靠性是赢得客户信任、确保市场份额的决定性因素。</li>
-<li>工程卓越与商业困境：一个永恒的张力：嘉宾Graeme Forster指出，劳斯莱斯在工程技术方面无疑是世界级的，其发动机性能卓越。然而，这种对工程完美的追求有时会与商业策略产生冲突，导致公司在盈利能力上不及竞争对手。例如，在某些项目上，劳斯莱斯可能为了技术优势而承担过高的成本或风险，影响了利润率。播客中提到，劳斯莱斯的利润率通常低于其竞争对手，这部分原因在于其高昂的研发投入和有时不够优化的商业谈判策略。公司近年来也经历了一些管理层变动，以期在保持工程优势的同时，提升商业运营效率和盈利水平。</li>
-<li>成本结构、盈利挑战与优化之路：劳斯莱斯的成本结构特点是高昂的研发费用和巨大的资本支出。新发动机的开发成本动辄数十亿美元，且回报周期漫长。此外，其“剃刀与刀片”模式意味着初期发动机销售的利润微薄，甚至亏损，需要依靠后续的服务收入来弥补。这种模式在市场波动或新项目延误时，会给公司带来巨大的财务压力。为了应对这些挑战，劳斯莱斯一直在寻求优化成本结构、提升运营效率，并更有效地管理其服务合同组合。例如，通过标准化部件、改进生产流程和更精细的合同管理，以期在保持技术领先的同时，实现更健康的利润率。</li>
+<li><strong class="memo-title">劳斯莱斯的真实面貌与历史沿革</strong>播客开宗明义，澄清了许多人对劳斯莱斯的误解：它并非一家豪华汽车制造商。其汽车业务早在1970年代就已分拆，如今的劳斯莱斯是一家专注于航空发动机、国防和电力系统的工程巨头。公司起源于20世纪初，其DNA中始终流淌着卓越工程的血液。然而，这种对工程的极致追求也曾导致其在商业上陷入困境，甚至在1971年因RB211发动机项目成本超支而被迫国有化，最终促成了汽车业务的剥离。这段历史深刻塑造了劳斯莱斯今日的业务重心和运营哲学，使其成为全球航空航天领域不可或缺的参与者。</li>
+<li><strong class="memo-title">航空发动机的“剃刀与刀片”商业模式</strong>劳斯莱斯的核心盈利模式，尤其是在民用航空发动机领域，被形象地比喻为“剃刀与刀片”。公司通常以接近成本甚至亏损的价格出售发动机（剃刀），但真正的利润来源是随后的长期服务协议（刀片），例如其著名的TotalCare服务。这些协议涵盖了发动机的维护、修理和大修（MRO），周期长达数十年。通过这些服务合同，劳斯莱斯能够从发动机的整个生命周期中持续获取高利润。这种模式与保险业务有异曲同工之处，即通过长期合同锁定未来现金流，并利用其专业技术确保服务质量和盈利能力。理解这一模式是理解劳斯莱斯财务表现的关键。</li>
+<li><strong class="memo-title">宽体机市场的双寡头竞争与劳斯莱斯的定位</strong>在宽体客机发动机市场，劳斯莱斯与通用电气（GE）以及普惠（Pratt &amp; Whitney）形成了事实上的双寡头竞争格局。劳斯莱斯主要专注于宽体飞机发动机，如其Trent系列，这与GE和普惠在窄体机市场也有广泛布局有所不同。这种市场定位意味着劳斯莱斯面临着极高的研发投入、漫长的产品认证周期和激烈的技术竞争。每一次新发动机的开发都是一场巨大的赌注，需要数十亿美元的投资和多年的时间。在这一高度专业化的生态系统中，技术领先和可靠性是赢得客户信任、确保市场份额的决定性因素。</li>
+<li><strong class="memo-title">工程卓越与商业困境</strong>一个永恒的张力：嘉宾Graeme Forster指出，劳斯莱斯在工程技术方面无疑是世界级的，其发动机性能卓越。然而，这种对工程完美的追求有时会与商业策略产生冲突，导致公司在盈利能力上不及竞争对手。例如，在某些项目上，劳斯莱斯可能为了技术优势而承担过高的成本或风险，影响了利润率。播客中提到，劳斯莱斯的利润率通常低于其竞争对手，这部分原因在于其高昂的研发投入和有时不够优化的商业谈判策略。公司近年来也经历了一些管理层变动，以期在保持工程优势的同时，提升商业运营效率和盈利水平。</li>
+<li><strong class="memo-title">成本结构、盈利挑战与优化之路</strong>劳斯莱斯的成本结构特点是高昂的研发费用和巨大的资本支出。新发动机的开发成本动辄数十亿美元，且回报周期漫长。此外，其“剃刀与刀片”模式意味着初期发动机销售的利润微薄，甚至亏损，需要依靠后续的服务收入来弥补。这种模式在市场波动或新项目延误时，会给公司带来巨大的财务压力。为了应对这些挑战，劳斯莱斯一直在寻求优化成本结构、提升运营效率，并更有效地管理其服务合同组合。例如，通过标准化部件、改进生产流程和更精细的合同管理，以期在保持技术领先的同时，实现更健康的利润率。</li>
 </ul>
     </article>
   </main>

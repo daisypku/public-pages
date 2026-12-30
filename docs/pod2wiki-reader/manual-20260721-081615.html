@@ -50,11 +50,27 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
 
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
@@ -62,16 +78,16 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
 <h1>播客简报 2026-07-21</h1>
 <h2 id="今日更新">今日更新</h2>
 <h3 id="qualcomm-broadcom-acquired">Qualcomm - Broadcom | Acquired</h3>
-<p>来源：Manual Episode</p>
-<p>原链接：<a href="https://www.acquired.fm/episodes/qualcomm-broadcom">https://www.acquired.fm/episodes/qualcomm-broadcom</a></p>
-<p>状态：已读音频详细听记</p>
-<p>本期播客深入剖析了博通（Broadcom）对高通（Qualcomm）的千亿美元收购案，为听众揭示了半导体行业在AI浪潮、市场饱和与垂直整合压力下的深层变革与整合逻辑，适合所有关注科技产业并购、硬件发展趋势及商业策略的中文读者。</p>
+<span class="episode-meta">来源：Manual Episode</span>
+<a class="origin" href="https://www.acquired.fm/episodes/qualcomm-broadcom">节目原文 ↗</a>
+<span class="episode-meta">状态：已读音频详细听记</span>
+<p class="episode-lead">本期播客深入剖析了博通（Broadcom）对高通（Qualcomm）的千亿美元收购案，为听众揭示了半导体行业在AI浪潮、市场饱和与垂直整合压力下的深层变革与整合逻辑，适合所有关注科技产业并购、硬件发展趋势及商业策略的中文读者。</p>
 <ul>
-<li>世纪并购案：博通欲吞高通：本期节目聚焦于博通对高通高达1030亿美元（含债务则为1300亿美元）的收购提议，这有望成为史上最大的科技并购案。高通，这家成立于1985年的公司，凭借其CDMA技术和专利授权，在移动通信领域占据主导地位，其授权收入一度占总营收的三分之一。然而，近年来高通面临多项诉讼（如与FTC和苹果的纠纷），导致股价受挫，营收也从2015年的252亿美元降至2017年的222亿美元。博通（由Avago与Broadcom合并而来，历史可追溯至惠普的半导体部门）则展现出强劲的增长势头，2016年营收达132亿美元，远超2015年的68亿美元。主持人指出，博通此举具有明显的“机会主义”色彩，意图在高通股价低迷时以每股70美元（现金加股票）的价格将其收入囊中，尽管高通已拒绝了首次报价，但主持人预测该交易最终可能以每股80美元左右的价格达成。</li>
-<li>半导体行业：无晶圆厂模式与AI浪潮：播客首先介绍了半导体行业的“无晶圆厂”（fabless）模式，即公司专注于芯片设计，而将极其昂贵的制造环节（晶圆厂成本超百亿美元）外包给台积电（TSMC）、三星（Samsung）和英特尔（Intel）等专业代工厂。这种模式降低了创业门槛，使得更多公司能专注于创新。当前，半导体行业正经历由AI驱动的复兴。英伟达（Nvidia）的GPU因其并行计算能力成为AI和深度学习的核心，股价在两年内飙升十倍。此外，专注于AI芯片设计的初创公司如Nirvana（被英特尔以3.5亿美元收购）和Graphcore（获得红杉资本1.1亿美元投资）也备受瞩目，显示出AI对半导体产业的巨大推动作用和资本市场的热情。这种趋势使得“旧事物成为新事物”，半导体再次成为科技创新的前沿阵地。</li>
-<li>垂直整合：苹果效应与市场挤压：智能手机市场的饱和与竞争加剧，促使行业发生深刻变革。苹果（Apple）是垂直整合的典范，通过自主设计A系列和M系列芯片，大幅减少了对外部供应商的依赖。尽管如此，iPhone 10和Pixel 2 XL等设备中仍大量使用高通和博通的组件，如5G LTE收发器、调制解调器、无线充电模块和触摸屏控制器等。这种“苹果效应”促使其他手机制造商也考虑自研芯片，从而挤压了高通和博通这类“横向组件供应商”的市场空间。当客户变得过于成功并选择“自研”时，传统供应商的芯片业务便面临挑战。这种垂直整合趋势，从软件领域蔓延至硬件领域，正在重塑芯片行业的生态系统，迫使供应商寻求新的增长点和商业模式。</li>
-<li>整合浪潮：规模经济与供应商议价权：博通收购高通被主持人归类为典型的“整合”（Consolidation）型并购。在智能手机市场增长停滞、芯片商品化导致价格下跌的背景下，芯片制造商面临巨大的成本压力。高昂的研发（R&amp;D）和制造（manufacturing）成本，以及漫长的产品开发周期，使得公司必须通过整合来寻求规模经济效应。通过合并，博通和高通可以整合研发资源、降低生产成本，并向手机制造商提供捆绑产品，从而增强对客户的“供应商议价权”。这种整合旨在通过扩大规模、降低运营成本来维持利润，而非获取差异化技术或新的产品线。与软件行业常见的股票交易不同，半导体行业的并购常涉及大量债务融资，例如Silver Lake Partners为博通提供了50亿美元的可转换债务，凸显了硬件领域资本密集型的特点。</li>
-<li>标准与网络效应：硬件世界的隐形力量：播客强调，即使在资本密集型的硬件领域，标准也能带来强大的网络效应。高通的成功很大程度上源于其在CDMA技术上的专利和授权模式。CDMA作为一种通信标准，允许在同一频率上承载多个私人信道，用户越多，网络价值越大，形成良性循环。类似地，Arm公司通过授权其指令集架构（ISA），而非直接制造芯片，构建了一个庞大的生态系统。越来越多的芯片设计采用Arm架构，越来越多的操作系统和应用运行在基于Arm的设备上，进一步巩固了其市场地位。英特尔的x86芯片集也是通过建立行业标准，利用网络效应实现成功的典范。这些案例表明，在硬件世界中，掌握核心技术标准并建立广泛的生态系统，是实现长期增长和盈利的关键。</li>
+<li><strong class="memo-title">世纪并购案</strong>博通欲吞高通：本期节目聚焦于博通对高通高达1030亿美元（含债务则为1300亿美元）的收购提议，这有望成为史上最大的科技并购案。高通，这家成立于1985年的公司，凭借其CDMA技术和专利授权，在移动通信领域占据主导地位，其授权收入一度占总营收的三分之一。然而，近年来高通面临多项诉讼（如与FTC和苹果的纠纷），导致股价受挫，营收也从2015年的252亿美元降至2017年的222亿美元。博通（由Avago与Broadcom合并而来，历史可追溯至惠普的半导体部门）则展现出强劲的增长势头，2016年营收达132亿美元，远超2015年的68亿美元。主持人指出，博通此举具有明显的“机会主义”色彩，意图在高通股价低迷时以每股70美元（现金加股票）的价格将其收入囊中，尽管高通已拒绝了首次报价，但主持人预测该交易最终可能以每股80美元左右的价格达成。</li>
+<li><strong class="memo-title">半导体行业</strong>无晶圆厂模式与AI浪潮：播客首先介绍了半导体行业的“无晶圆厂”（fabless）模式，即公司专注于芯片设计，而将极其昂贵的制造环节（晶圆厂成本超百亿美元）外包给台积电（TSMC）、三星（Samsung）和英特尔（Intel）等专业代工厂。这种模式降低了创业门槛，使得更多公司能专注于创新。当前，半导体行业正经历由AI驱动的复兴。英伟达（Nvidia）的GPU因其并行计算能力成为AI和深度学习的核心，股价在两年内飙升十倍。此外，专注于AI芯片设计的初创公司如Nirvana（被英特尔以3.5亿美元收购）和Graphcore（获得红杉资本1.1亿美元投资）也备受瞩目，显示出AI对半导体产业的巨大推动作用和资本市场的热情。这种趋势使得“旧事物成为新事物”，半导体再次成为科技创新的前沿阵地。</li>
+<li><strong class="memo-title">垂直整合</strong>苹果效应与市场挤压：智能手机市场的饱和与竞争加剧，促使行业发生深刻变革。苹果（Apple）是垂直整合的典范，通过自主设计A系列和M系列芯片，大幅减少了对外部供应商的依赖。尽管如此，iPhone 10和Pixel 2 XL等设备中仍大量使用高通和博通的组件，如5G LTE收发器、调制解调器、无线充电模块和触摸屏控制器等。这种“苹果效应”促使其他手机制造商也考虑自研芯片，从而挤压了高通和博通这类“横向组件供应商”的市场空间。当客户变得过于成功并选择“自研”时，传统供应商的芯片业务便面临挑战。这种垂直整合趋势，从软件领域蔓延至硬件领域，正在重塑芯片行业的生态系统，迫使供应商寻求新的增长点和商业模式。</li>
+<li><strong class="memo-title">整合浪潮</strong>规模经济与供应商议价权：博通收购高通被主持人归类为典型的“整合”（Consolidation）型并购。在智能手机市场增长停滞、芯片商品化导致价格下跌的背景下，芯片制造商面临巨大的成本压力。高昂的研发（R&amp;D）和制造（manufacturing）成本，以及漫长的产品开发周期，使得公司必须通过整合来寻求规模经济效应。通过合并，博通和高通可以整合研发资源、降低生产成本，并向手机制造商提供捆绑产品，从而增强对客户的“供应商议价权”。这种整合旨在通过扩大规模、降低运营成本来维持利润，而非获取差异化技术或新的产品线。与软件行业常见的股票交易不同，半导体行业的并购常涉及大量债务融资，例如Silver Lake Partners为博通提供了50亿美元的可转换债务，凸显了硬件领域资本密集型的特点。</li>
+<li><strong class="memo-title">标准与网络效应</strong>硬件世界的隐形力量：播客强调，即使在资本密集型的硬件领域，标准也能带来强大的网络效应。高通的成功很大程度上源于其在CDMA技术上的专利和授权模式。CDMA作为一种通信标准，允许在同一频率上承载多个私人信道，用户越多，网络价值越大，形成良性循环。类似地，Arm公司通过授权其指令集架构（ISA），而非直接制造芯片，构建了一个庞大的生态系统。越来越多的芯片设计采用Arm架构，越来越多的操作系统和应用运行在基于Arm的设备上，进一步巩固了其市场地位。英特尔的x86芯片集也是通过建立行业标准，利用网络效应实现成功的典范。这些案例表明，在硬件世界中，掌握核心技术标准并建立广泛的生态系统，是实现长期增长和盈利的关键。</li>
 </ul>
     </article>
   </main>

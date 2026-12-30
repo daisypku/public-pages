@@ -50,43 +50,59 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
-<p class="page-date">12/29</p>
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
+
 <figure class="article-postcard">
   <img src="assets/postcards/20261229.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
 </figure>
 <h1>播客简报 2026-12-29</h1>
 <h2 id="历史精选">历史精选</h2>
 <h3 id="the-atlassian-ipo">The Atlassian IPO</h3>
-<p>来源：Acquired</p>
-<p>原链接：<a href="http://acquired.fm/">http://acquired.fm/</a></p>
-<p>状态：已读音频详细听记</p>
-<p>Atlassian在未接受任何外部风险投资的情况下，通过“自下而上”的自助式在线销售与高研发投入模式成长为百亿美元级的独立上市公司，验证了基本面扎实的企业软件公司在公开市场上能获得长期纪律与精准定价。</p>
+<span class="episode-meta">来源：Acquired</span>
+<a class="origin" href="http://acquired.fm/">节目原文 ↗</a>
+<span class="episode-meta">状态：已读音频详细听记</span>
+<p class="episode-lead">Atlassian 的早期增长靠客户付费。2010 年 Accel 花了 6000 万美元入股，钱却进了创始人和早期员工的口袋。要看懂这家公司的增长方式，先要分清谁拿到了钱。</p>
 <ul>
-<li>大学毕业时的创业目标与现实资金困境：2002年，澳大利亚新南威尔士大学毕业生迈克·坎农-布鲁克斯和斯科特·法夸尔在悉尼创立了Atlassian。两人最初设定的创业目标是达到当时顶级咨询公司年薪约48,500澳元的水平，但现实极为残酷，公司早期的实际薪资每年仅为15,000美元。在互联网泡沫破裂后的“核冬天”背景下，两名年轻的初创大学生在悉尼根本无法从风险投资人那里获得企业级软件融资。由于资金极度匮乏，公司在早期甚至需要依靠信用卡贷款维持运营，累积了约10,000万美元的信用卡债务，直到首款产品推出并开始盈利后财务压力才有所缓解。</li>
-<li>绕过传统销售的自助式SaaS早期探索：面对无法组建昂贵传统销售团队的资金绝境，Atlassian采取了创新的“自助服务”商业模式。他们不雇佣任何销售人员去拜访大企业的IT负责人，而是将产品（如2002年4月推出的核心问题跟踪与项目管理软件Jira）直接托管在自己的网站上，通过互联网供客户在线购买、下载和试用。这种“产品即服务”的模式让用户只需一张信用卡就能自主购买，不仅避免了传统企业软件依靠宴请或推销员的昂贵成本，还开创了企业软件“产品驱动增长”的先河。凭借这一模式，公司在成立第一年就实现了100万美元的高营收，并在几年后将营收快速推高。</li>
-<li>产品矩阵扩张与自下而上的购买变革：在Jira取得成功后，Atlassian于2004年推出了团队内容协作软件Confluence，随后在2010年收购代码托管平台Bitbucket，2012年收购即时通讯工具HipChat，并在2013年推出工单管理系统Jira Service Desk。这一时期的“自带设备”（BYOD）趋势改变了企业软件的采购逻辑：购买者和使用者首次合二为一。与乔布斯指出苹果只面向消费者市场因个人直接为产品质量投票不同，Atlassian成功抓住了分发变容易的机遇，让个人用户在没有销售推销的情况下，依靠产品本身的卓越质量在团队内部实现自下而上的有机采纳和传播。</li>
-<li>拒绝外部股权融资与二级市场股权回购：在公司发展历程中，Atlassian保持了“零风险投资”的独特地位。直到2010年，公司才完成首次重要的二级市场交易：风险投资公司Accel Partners购买了价值6000万美元的股票。这笔交易并非公司增发股票，而是Accel从创始人及早期员工手中回购股份，使公司估值达到4亿美元，Accel最终持有约15.21%的股份。这种二级市场交易使创始人既获得了流动性、保留了大量股权以专注于长期愿景，又无需依靠外部融资来维持运营，同时向大型企业客户释放了专业化的信号。</li>
-<li>高研发投入支撑的产品驱动增长策略：在准备上市至上市前后，Atlassian的财务表现极为强劲，例如在2015年提交上市申请前一年的财年末实现了近1亿美元的运营现金流，且销售和营销费用占比仅为营收的约20%。与此同时，其研发投入占收入比高达37%，远高于许多其他企业软件公司。这种高研发投入的根本原因在于其“产品即销售”的模式——由于没有传统销售团队，产品必须具备极强的吸引力、易用性和转化漏斗，依靠卓越的用户体验和强大的自我销售能力来驱动持续的客户增长和收入留存。</li>
-<li>IPO的财务透明度与上市带来的纪律价值：2015年12月10日，Atlassian在美国成功完成IPO，定价为每股21美元，市值约44亿美元，上市首日收盘价涨至每股27.48美元，市值达60亿美元。其S-1招股说明书展现了极高的透明度，完整披露了同期群分析、零收入流失率以及具有高可预测性的业务基本面。与硅谷流行“上市是短期主义投票机”的观点不同，对于Atlassian这类基本面扎实的公司而言，公开上市不仅为后续战略收购（如4.25亿美元收购Trello）提供了资本和期权价值，更强制管理团队保持了长期的纪律性和严谨的价值评估。</li>
-<li>我应该记住什么：Atlassian在创业初期并没有遵循传统的VC融资路径，而是依靠信用卡债务和自助式在线销售渡过难关；其S-1招股说明书中“SaaS”一词仅出现四次，反映出其早期同时拥有蓬勃发展的本地部署（On-Premise）业务；高达37%的研发投入并非用于技术密集型探索，而是为了支撑“产品即销售”模式下必需的极致用户体验与自助转化漏斗。</li>
+<li><strong class="memo-title">没钱组建销售团队，谁来卖软件？</strong>2002 年，两位创始人在悉尼创业时，连日常运营都要靠信用卡周转，按节目听记，债务一度约为 10,000 美元。传统企业软件公司先请销售人员去谈大客户，这笔开支他们付不起。于是，如何让使用者自己试用、自己决定购买，成了产品必须解决的问题。</li>
+<li><strong class="memo-title">让工程师自己试用 Jira</strong>团队把问题跟踪工具 Jira 放在网站上，客户可以自行下载、试用，再用信用卡付款。对一个工程团队来说，先解决手头的问题，比先说服整家公司的 IT 负责人采购容易得多。这里的关键是购买路径变短了，在线购买也不等于软件必须部署在云端。</li>
+<li><strong class="memo-title">从一个团队扩展到更多岗位</strong>Jira 解决了开发过程中的问题跟踪。2004 年推出的 Confluence 让团队有了协作文档，后来加入的 Bitbucket、HipChat 和 Jira Service Desk 则分别触及代码托管、沟通和工单处理。使用者能先在小范围内作出选择，采购决定也就有机会从一线团队向上扩散。</li>
+<li><strong class="memo-title">风投持股，公司却没拿到这笔钱</strong>2010 年，Accel Partners 以 6000 万美元向创始人和早期员工买入老股，交易对应约 4 亿美元估值。这不是公司增发股票。原股东把一部分权益变成现金，公司没有因此获得新的经营资金。节目所说的“靠自己长大”，指的是扩张资金的来源，不能理解成从来没有风险投资机构持股。</li>
+<li><strong class="memo-title">销售工作去了哪里？</strong>据节目介绍，上市前后，Atlassian 的销售与营销开支约占收入的 20%，研发投入约占 37%。没有销售人员在一旁演示，客户能否顺利上手、能否在试用期内解决问题，就直接影响付费。主持人据此解释了为什么节省下来的销售成本，可能需要用更多产品研发来换。</li>
+<li><strong class="memo-title">上市给经营带来了什么？</strong>2015 年 12 月，Atlassian 的 IPO 定价为每股 21 美元，首日收于 27.48 美元。比起首日涨幅，主持人更在意招股书中不同批次客户的后续表现：外部投资人可以据此判断，增长来自不断争取新客户，还是既有客户持续使用、扩大购买。主持人认为这种披露有助于约束管理层，但股价上涨本身并不能证明市场定价准确。</li>
+<li><strong class="memo-title">我应该记住什么</strong>读下一家软件公司的融资新闻时，先找新增股份和老股转让各占多少；再看产品能否独立完成试用、成交和扩张。</li>
 </ul>
 <h3 id="carbon-removal-a-primer-business-breakdowns-ep-89">Carbon Removal: A Primer - [Business Breakdowns, EP. 89]</h3>
-<p>来源：Business Breakdowns</p>
-<p>原链接：<a href="https://www.joincolossus.com/episodes/91520698/ransohoff-carbon-removal">https://www.joincolossus.com/episodes/91520698/ransohoff-carbon-removal</a></p>
-<p>状态：已读音频详细听记</p>
-<p>碳移除是实现2050年全球净零排放不可或缺的手段，但当前面临巨大资金短缺和市场机制缺失，需通过预付市场承诺等机制培育早期供给。</p>
+<span class="episode-meta">来源：Business Breakdowns</span>
+<a class="origin" href="https://www.joincolossus.com/episodes/91520698/ransohoff-carbon-removal">节目原文 ↗</a>
+<span class="episode-meta">状态：已读音频详细听记</span>
+<p class="episode-lead">碳移除公司要先建厂才能交付，买家却往往想等技术成熟再下单。Stripe 和其他企业决定先承诺购买，让创业者在投入建设前就能拿出未来订单。</p>
 <ul>
-<li>全球碳排放现状与减排脱钩挑战：全球每年排放约500亿吨二氧化碳当量，其中美国约占60亿吨。历史上碳排放与能源使用密切相关，伴随人口增长与生活水平提高持续上升。为实现2050年净零排放目标，关键在于将能源使用与碳排放解耦。应对手段包括交通与家电电气化、转向太阳能与核能等清洁能源、以及改造电网以适应间歇性供应。但在需求端电力大幅增加与供应端可再生能源不稳定的双重压力下，仅靠减排已不足够，必须推进碳移除。</li>
-<li>碳移除的核心技术路线及能源约束：碳移除分为直接空气捕获、海洋基海藻养殖以及生物质热解等多种路径。以直接空气捕获为例，其技术原理是通过巨型风扇吸入空气并分离浓度约400ppm的二氧化碳，再注入地下进行地质储存。然而该技术极其耗能，高度依赖可再生能源支持。自然碳汇虽免费且利用太阳能，但面临非永久性及占用大量可耕地的劣势。为避免地理物理限制，行业目标是寻找不与可耕地竞争且实现至少千年永久封存的技术。</li>
-<li>高质量碳移除的严格标准界定：市场亟需区分低价且质量参差不齐的传统碳信用与符合高标准的高质量碳移除。高质量碳移除需同时满足四大标准：一是实现至少1000年的永久移除；二是成本低于100美元/吨；三是规模可达每年数亿吨；四是不与人类可耕地竞争。由于树木和土壤碳封存往往无法满足千年永久性要求且占用土地，技术路线必须转向合成生物学和工程化自然等不依赖海量土地的高效方案。</li>
-<li>早期碳移除市场的失灵与预付承诺机制：碳移除行业长期面临缺乏明确需求方和收入来源的市场失灵，导致创业公司和上游供应商难以获得银行贷款。为打破僵局，Stripe联合多家大型企业推出了“先导者”项目，借鉴疫苗领域的预付市场承诺模式，承诺在未来数年内以非最优价格购买永久碳移除。这种远期购买协议向创业者和投资者发出了强烈的需求信号，构建了微型市场，从而帮助供应商获得启动资金并启动飞轮效应。</li>
-<li>自愿市场的局限性与向合规强制市场的转变：目前碳移除主要依赖自愿市场，虽然能帮助行业初步起步，但面对每年高达50亿吨的巨大移除需求和数千亿美元的规模，自愿购买远远不足。碳移除与具备内在经济价值的能源不同，其价值在于避免负面外部性。因此，行业未来必须从自愿市场转向合规市场，依靠政府通过碳税为碳定价，或通过政府采购与像美国《通胀削减法案》这样的宏观政策来支撑长期规模化发展。</li>
-<li>我应该记住什么：高质量碳移除需要满足成本低于100美元每吨、永久封存至少1000年且不与可耕地竞争的标准；碳移除本身没有内在的市场经济价值，其需求完全依赖于外部政策驱动或企业自愿承诺；预付市场承诺模式借鉴自疫苗开发，旨在解决上游供应商因缺乏买家保障而无法获得银行贷款的市场失灵问题。</li>
+<li><strong class="memo-title">全球碳排放现状与减排脱钩挑战</strong>全球每年排放约500亿吨二氧化碳当量，其中美国约占60亿吨。历史上碳排放与能源使用密切相关，伴随人口增长与生活水平提高持续上升。为实现2050年净零排放目标，关键在于将能源使用与碳排放解耦。应对手段包括交通与家电电气化、转向太阳能与核能等清洁能源、以及改造电网以适应间歇性供应。但在需求端电力大幅增加与供应端可再生能源不稳定的双重压力下，仅靠减排已不足够，必须推进碳移除。</li>
+<li><strong class="memo-title">碳移除的核心技术路线及能源约束</strong>碳移除分为直接空气捕获、海洋基海藻养殖以及生物质热解等多种路径。以直接空气捕获为例，其技术原理是通过巨型风扇吸入空气并分离浓度约400ppm的二氧化碳，再注入地下进行地质储存。然而该技术极其耗能，高度依赖可再生能源支持。自然碳汇虽免费且利用太阳能，但面临非永久性及占用大量可耕地的劣势。为避免地理物理限制，行业目标是寻找不与可耕地竞争且实现至少千年永久封存的技术。</li>
+<li><strong class="memo-title">高质量碳移除的严格标准界定</strong>市场亟需区分低价且质量参差不齐的传统碳信用与符合高标准的高质量碳移除。高质量碳移除需同时满足四大标准：一是实现至少1000年的永久移除；二是成本低于100美元/吨；三是规模可达每年数亿吨；四是不与人类可耕地竞争。由于树木和土壤碳封存往往无法满足千年永久性要求且占用土地，技术路线必须转向合成生物学和工程化自然等不依赖海量土地的高效方案。</li>
+<li><strong class="memo-title">早期碳移除市场的失灵与预付承诺机制</strong>碳移除行业长期面临缺乏明确需求方和收入来源的市场失灵，导致创业公司和上游供应商难以获得银行贷款。为打破僵局，Stripe联合多家大型企业推出了“先导者”项目，借鉴疫苗领域的预付市场承诺模式，承诺在未来数年内以非最优价格购买永久碳移除。这种远期购买协议向创业者和投资者发出了强烈的需求信号，构建了微型市场，从而帮助供应商获得启动资金并启动飞轮效应。</li>
+<li><strong class="memo-title">自愿市场的局限性与向合规强制市场的转变</strong>目前碳移除主要依赖自愿市场，虽然能帮助行业初步起步，但面对每年高达50亿吨的巨大移除需求和数千亿美元的规模，自愿购买远远不足。碳移除与具备内在经济价值的能源不同，其价值在于避免负面外部性。因此，行业未来必须从自愿市场转向合规市场，依靠政府通过碳税为碳定价，或通过政府采购与像美国《通胀削减法案》这样的宏观政策来支撑长期规模化发展。</li>
+<li><strong class="memo-title">我应该记住什么</strong>高质量碳移除需要满足成本低于100美元每吨、永久封存至少1000年且不与可耕地竞争的标准；碳移除本身没有内在的市场经济价值，其需求完全依赖于外部政策驱动或企业自愿承诺；预付市场承诺模式借鉴自疫苗开发，旨在解决上游供应商因缺乏买家保障而无法获得银行贷款的市场失灵问题。</li>
 </ul>
     </article>
   </main>

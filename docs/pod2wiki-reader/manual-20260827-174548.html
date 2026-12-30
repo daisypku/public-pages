@@ -50,11 +50,27 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
 
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
@@ -62,16 +78,16 @@ p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; 
 <h1>播客简报 2026-08-27</h1>
 <h2 id="今日更新">今日更新</h2>
 <h3 id="ep-93-how-kaspi-is-revolutionizing-everyday-life-a-conversation-with-mikhail-lomtadze">Ep. 93 How Kaspi is Revolutionizing Everyday Life: A Conversation with Mikhail Lomtadze</h3>
-<p>来源：Couchonomics with Arjun</p>
-<p>原链接：<a href="https://www.buzzsprout.com/1965759/episodes/15588798-ep-93-how-kaspi-is-revolutionizing-everyday-life-a-conversation-with-mikhail-lomtadze">https://www.buzzsprout.com/1965759/episodes/15588798-ep-93-how-kaspi-is-revolutionizing-everyday-life-a-conversation-with-mikhail-lomtadze</a></p>
-<p>状态：已读完整音频 transcript</p>
-<p>Kaspi的成功故事展示了传统银行如何通过颠覆性思维，以改善用户日常生活为核心使命，转型成为一个提供全方位创新服务的超级应用，并在全球范围内树立了高用户参与度的典范。</p>
+<span class="episode-meta">来源：Couchonomics with Arjun</span>
+<a class="origin" href="https://www.buzzsprout.com/1965759/episodes/15588798-ep-93-how-kaspi-is-revolutionizing-everyday-life-a-conversation-with-mikhail-lomtadze">节目原文 ↗</a>
+<span class="episode-meta">状态：已读完整音频 transcript</span>
+<p class="episode-lead">Kaspi的成功故事展示了传统银行如何通过颠覆性思维，以改善用户日常生活为核心使命，转型成为一个提供全方位创新服务的超级应用，并在全球范围内树立了高用户参与度的典范。</p>
 <ul>
-<li>Kaspi：哈萨克斯坦的超级应用巨头：本期播客深入探讨了Kaspi，一家总部位于哈萨克斯坦阿拉木图的超级应用公司，其首席执行官兼联合创始人Mikhail Lomtadze分享了公司的发展历程。Kaspi的使命是通过开发独特的创新移动服务来改善人们的生活。其应用集成了令人惊叹的广泛功能，包括亚马逊式的电子商务、储蓄账户、贷款、店内支付、机票和火车票购买、旅行套餐、杂货配送，甚至政府服务如结婚登记、数字证件、车辆和企业注册、税务支付及驾照办理等。所有这些服务都整合在一个移动应用中，拥有超过1400万用户，其中每月用户中有超过65%每日活跃，是全球用户参与度最高的应用之一，仅次于微信。Kaspi已在纳斯达克上市，市值高达230-260亿美元，是全球最有价值的科技公司之一，拥有超过9000名员工，所有服务均由其哈萨克斯坦团队开发。</li>
-<li>从传统银行到科技公司的蜕变：Kaspi的独特之处在于它并非从零开始的科技公司，而是由一家传统银行转型而来。Mikhail Lomtadze透露，公司管理团队中几乎没有银行家背景，甚至在初期有意识地避免招聘银行家。他们不将自己定义为银行，而是致力于实现其核心使命。这种非传统的背景和思维模式，为Kaspi摆脱传统银行业的束缚，大胆创新奠定了基础。他们认为，如果科技公司能够挑战银行，那么银行也应该能够反向操作，成为受人喜爱的科技公司，而非传统上不被大众喜欢的银行。</li>
-<li>“让生活更美好”的核心使命驱动：Kaspi转型的核心驱动力是其明确的使命宣言：“如果Kaspi存在于消费者的生活中，他们的生活就必须变得更好。”这意味着Kaspi提供的每一项服务都必须为用户带来显著的改善，无论是更快速、更便宜、更便捷，还是提供更多选择。这一使命为公司设定了广阔的创新空间，使其能够超越金融服务的边界，进入任何能够提升用户日常生活的领域。这种以用户价值为导向的理念，是Kaspi能够持续推出创新产品并获得用户青睐的关键。</li>
-<li>打破行业壁垒：银行也能被喜爱：Mikhail Lomtadze观察到，人们普遍喜爱科技公司，因为它们让生活更轻松，但却不喜欢银行。Kaspi团队因此提出了一个大胆的设想：为什么银行不能也像科技公司一样被喜爱？他们决定将公司定位为一家能够跨越行业界限，只专注于履行“让生活更美好”使命的企业。这一愿景促使他们将业务从单一的金融服务扩展到支付、电子商务、旅行、杂货配送乃至政府服务等多个领域。每一次业务拓展都严格遵循这一原则，确保新服务能为用户带来实实在在的价值提升。</li>
-<li>多元化服务构建的“飞轮效应”：Kaspi的战略是围绕其核心使命，逐步拓展多元化服务。例如，他们将支付数字化，使其更快捷；通过提供更便宜的商品和免费送货进入电子商务领域；在航空、铁路票务和杂货配送等旅行相关服务中也引入了便利性。甚至与政府合作，将多项政务服务整合到应用中，极大地简化了公民办理事务的流程。所有这些独立看来已然出色的服务，通过整合到一个移动应用中，为消费者提供了无与伦比的便利性和用户体验，形成了强大的“飞轮效应”，不断增强用户粘性，促使他们更频繁地使用Kaspi。</li>
+<li><strong class="memo-title">Kaspi</strong>哈萨克斯坦的超级应用巨头：本期播客深入探讨了Kaspi，一家总部位于哈萨克斯坦阿拉木图的超级应用公司，其首席执行官兼联合创始人Mikhail Lomtadze分享了公司的发展历程。Kaspi的使命是通过开发独特的创新移动服务来改善人们的生活。其应用集成了令人惊叹的广泛功能，包括亚马逊式的电子商务、储蓄账户、贷款、店内支付、机票和火车票购买、旅行套餐、杂货配送，甚至政府服务如结婚登记、数字证件、车辆和企业注册、税务支付及驾照办理等。所有这些服务都整合在一个移动应用中，拥有超过1400万用户，其中每月用户中有超过65%每日活跃，是全球用户参与度最高的应用之一，仅次于微信。Kaspi已在纳斯达克上市，市值高达230-260亿美元，是全球最有价值的科技公司之一，拥有超过9000名员工，所有服务均由其哈萨克斯坦团队开发。</li>
+<li><strong class="memo-title">从传统银行到科技公司的蜕变</strong>Kaspi的独特之处在于它并非从零开始的科技公司，而是由一家传统银行转型而来。Mikhail Lomtadze透露，公司管理团队中几乎没有银行家背景，甚至在初期有意识地避免招聘银行家。他们不将自己定义为银行，而是致力于实现其核心使命。这种非传统的背景和思维模式，为Kaspi摆脱传统银行业的束缚，大胆创新奠定了基础。他们认为，如果科技公司能够挑战银行，那么银行也应该能够反向操作，成为受人喜爱的科技公司，而非传统上不被大众喜欢的银行。</li>
+<li><strong class="memo-title">“让生活更美好”的核心使命驱动</strong>Kaspi转型的核心驱动力是其明确的使命宣言：“如果Kaspi存在于消费者的生活中，他们的生活就必须变得更好。”这意味着Kaspi提供的每一项服务都必须为用户带来显著的改善，无论是更快速、更便宜、更便捷，还是提供更多选择。这一使命为公司设定了广阔的创新空间，使其能够超越金融服务的边界，进入任何能够提升用户日常生活的领域。这种以用户价值为导向的理念，是Kaspi能够持续推出创新产品并获得用户青睐的关键。</li>
+<li><strong class="memo-title">打破行业壁垒</strong>银行也能被喜爱：Mikhail Lomtadze观察到，人们普遍喜爱科技公司，因为它们让生活更轻松，但却不喜欢银行。Kaspi团队因此提出了一个大胆的设想：为什么银行不能也像科技公司一样被喜爱？他们决定将公司定位为一家能够跨越行业界限，只专注于履行“让生活更美好”使命的企业。这一愿景促使他们将业务从单一的金融服务扩展到支付、电子商务、旅行、杂货配送乃至政府服务等多个领域。每一次业务拓展都严格遵循这一原则，确保新服务能为用户带来实实在在的价值提升。</li>
+<li><strong class="memo-title">多元化服务构建的“飞轮效应”</strong>Kaspi的战略是围绕其核心使命，逐步拓展多元化服务。例如，他们将支付数字化，使其更快捷；通过提供更便宜的商品和免费送货进入电子商务领域；在航空、铁路票务和杂货配送等旅行相关服务中也引入了便利性。甚至与政府合作，将多项政务服务整合到应用中，极大地简化了公民办理事务的流程。所有这些独立看来已然出色的服务，通过整合到一个移动应用中，为消费者提供了无与伦比的便利性和用户体验，形成了强大的“飞轮效应”，不断增强用户粘性，促使他们更频繁地使用Kaspi。</li>
 </ul>
     </article>
   </main>

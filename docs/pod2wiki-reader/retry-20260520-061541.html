@@ -50,41 +50,57 @@ main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh;
 .run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
 p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
 @media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
 </style>
 </head>
 <body class="article-page">
   <main>
 <article class="article-shell">
-<p class="page-date">5/20</p>
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
+
 <figure class="article-postcard">
   <img src="assets/default-hero.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
 </figure>
 <h1>播客简报 2026-05-20</h1>
 <h2 id="vanguard">Vanguard</h2>
-<p>来源：Acquired</p>
-<p>原链接：<a href="https://www.acquired.fm/episodes/vanguard">https://www.acquired.fm/episodes/vanguard</a></p>
+<span class="episode-meta">来源：Acquired</span>
+<a class="origin" href="https://www.acquired.fm/episodes/vanguard">节目原文 ↗</a>
 <p>本期节目深入探讨了Vanguard，这家管理着数万亿美元资产、以独特客户所有制颠覆华尔街的金融巨头，揭示了其创始人Jack Bogle如何为普通投资者节省万亿费用，并彻底改变了投资格局的传奇故事。适合所有对个人财富管理、金融创新和商业伦理感兴趣的中文读者。</p>
 <ul>
 <li>Vanguard是美国最大的指数基金提供商，管理着超过10万亿美元的被动指数基金，平均持有标普500公司近10%的股份，与BlackRock、State Street等同行共同拥有美国股市24%的份额，对全球经济产生巨大影响。</li>
-<li>Vanguard拥有独特的客户所有制结构：它由其客户独家拥有，不公开上市，没有外部股东，甚至CEO也没有股权，其产品设计和运营目标只为客户利益服务，被主持人形容为一种“共产主义资本主义”。</li>
+<li><strong class="memo-title">Vanguard拥有独特的客户所有制结构</strong>它由其客户独家拥有，不公开上市，没有外部股东，甚至CEO也没有股权，其产品设计和运营目标只为客户利益服务，被主持人形容为一种“共产主义资本主义”。</li>
 <li>创始人Jack Bogle是Vanguard的灵魂人物，他是一位特立独行、固执己见的远见者。通过Vanguard的低成本策略，他为投资者节省了超过5000亿美元的费用，并迫使整个行业降费，总计为投资者创造了高达1万亿美元的财富转移。</li>
-<li>Bogle的早年经历充满挑战：他出生于1929年大萧条前夕的富裕家庭，但随后家道中落，在贫困中长大。他通过奖学金进入普林斯顿大学，其毕业论文《投资公司的经济作用》已提出降低费用以最大化基金持有人回报的理念，为他未来的事业埋下伏笔。</li>
+<li><strong class="memo-title">Bogle的早年经历充满挑战</strong>他出生于1929年大萧条前夕的富裕家庭，但随后家道中落，在贫困中长大。他通过奖学金进入普林斯顿大学，其毕业论文《投资公司的经济作用》已提出降低费用以最大化基金持有人回报的理念，为他未来的事业埋下伏笔。</li>
 <li>Bogle毕业后加入以保守和平衡投资著称的Wellington Management，并于35岁成为总裁。然而，1960年代中期，以Fidelity为代表的激进“Go-Go”投资风格兴起，Wellington的保守策略逐渐失势。</li>
 </ul>
 <h2 id="the-plan-to-make-american-crime-obsolete">The Plan to Make American Crime Obsolete</h2>
-<p>来源：The a16z Show</p>
-<p>原链接：<a href="https://a16z.simplecast.com/episodes/the-plan-to-make-american-crime-obsolete-kFoaNrAU">https://a16z.simplecast.com/episodes/the-plan-to-make-american-crime-obsolete-kFoaNrAU</a></p>
+<span class="episode-meta">来源：The a16z Show</span>
+<a class="origin" href="https://a16z.simplecast.com/episodes/the-plan-to-make-american-crime-obsolete-kFoaNrAU">节目原文 ↗</a>
 <p>本期节目深入探讨了美国公共安全领域如何通过部署尖端技术（如无人机、AI分析和数据共享）来应对日益复杂的犯罪挑战、提升警务效率并关怀一线人员身心健康，特别适合关注科技创新在社会治理中应用的企业家、政策制定者和公众。</p>
 <ul>
-<li>技术应对警力短缺与职业倦怠：面对警力不足、警员倦怠和工作复杂性增加的挑战，节目强调了利用先进技术提升公共安全效率和保障警员福祉的必要性。</li>
-<li>无人机成为执法新常态：无人机正迅速成为响应911报警、追踪嫌疑车辆（如Amber Alert）、提供实时态势感知（例如区分扫帚和霰弹枪）的关键工具，其部署的普及被认为是不可避免的趋势，且比传统直升机更具可持续性。</li>
-<li>多传感器数据融合提升犯罪预防：Flock Safety等公司通过整合车牌识别摄像头、枪声检测器和无人机等多种传感器数据，能够实时识别可疑车辆或事件，并迅速采取行动，从而实现更高效的犯罪预防和追捕。</li>
-<li>身体佩戴摄像头分析与警员心理健康：身体佩戴摄像头不仅提供执法记录，其后台分析技术还能监测警员与公众的互动行为、评估警员倦怠风险，并为心理健康干预（如休假）提供依据，从而优化警员表现和满意度。</li>
-<li>国际情报共享与AI辅助预防犯罪：节目强调了通过融合中心（如亚利桑那反恐中心）进行国内及国际（如与墨西哥、阿联酋等）情报共享的重要性，利用AI分析趋势，旨在将犯罪活动在萌芽阶段就予以阻止。</li>
+<li><strong class="memo-title">技术应对警力短缺与职业倦怠</strong>面对警力不足、警员倦怠和工作复杂性增加的挑战，节目强调了利用先进技术提升公共安全效率和保障警员福祉的必要性。</li>
+<li><strong class="memo-title">无人机成为执法新常态</strong>无人机正迅速成为响应911报警、追踪嫌疑车辆（如Amber Alert）、提供实时态势感知（例如区分扫帚和霰弹枪）的关键工具，其部署的普及被认为是不可避免的趋势，且比传统直升机更具可持续性。</li>
+<li><strong class="memo-title">多传感器数据融合提升犯罪预防</strong>Flock Safety等公司通过整合车牌识别摄像头、枪声检测器和无人机等多种传感器数据，能够实时识别可疑车辆或事件，并迅速采取行动，从而实现更高效的犯罪预防和追捕。</li>
+<li><strong class="memo-title">身体佩戴摄像头分析与警员心理健康</strong>身体佩戴摄像头不仅提供执法记录，其后台分析技术还能监测警员与公众的互动行为、评估警员倦怠风险，并为心理健康干预（如休假）提供依据，从而优化警员表现和满意度。</li>
+<li><strong class="memo-title">国际情报共享与AI辅助预防犯罪</strong>节目强调了通过融合中心（如亚利桑那反恐中心）进行国内及国际（如与墨西哥、阿联酋等）情报共享的重要性，利用AI分析趋势，旨在将犯罪活动在萌芽阶段就予以阻止。</li>
 </ul>
 <h2 id="141-freda的投资札记第2集-tokenmaxxing-把电机塞进蒸汽机-接力赛变篮球赛-孤独-人的连接">141. Freda的投资札记第2集：Tokenmaxxing、把电机塞进蒸汽机、接力赛变篮球赛、孤独、人的连接</h2>
-<p>来源：张小珺Jùn｜商业访谈录</p>
-<p>原链接：<a href="https://www.xiaoyuzhoufm.com/episode/6a09d58b1b7bd502955258ab?utm_source=rss">https://www.xiaoyuzhoufm.com/episode/6a09d58b1b7bd502955258ab?utm_source=rss</a></p>
+<span class="episode-meta">来源：张小珺Jùn｜商业访谈录</span>
+<a class="origin" href="https://www.xiaoyuzhoufm.com/episode/6a09d58b1b7bd502955258ab?utm_source=rss">节目原文 ↗</a>
 <p>本期节目深入探讨了AI时代的投资逻辑、技术演进和市场格局，特别适合关注AI商业模式、技术趋势及投资策略的专业人士和对AI发展感到焦虑的普通听众。如果只看三点：1. AI服务收费模式正从按token转向按“效果付费”。2. Coding Agent成熟启动AI训练AI的“递归式自我改进”循环，领先优势将更难撼动。3. AI市场规模被严重低估，其潜力在于自动化所有白领工作。</p>
 <ul>
 <li>AI时代的“token”作为能耗产出比（dollar per token）易误导，关键在于“token per task”的效率差异巨大，而非消耗量越多越好，因为不同模型完成同一任务所需的token量可能相差几十甚至上百倍。</li>
