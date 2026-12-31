@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102033'/%3E%3Ccircle cx='32' cy='28' r='11' fill='none' stroke='%239fd3cc' stroke-width='4'/%3E%3Cpath d='M20 44c4-4 8-6 12-6s8 2 12 6' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>播客简报 2026-12-31</title>
+  <style>
+:root { color-scheme: light; --ink:#17202a; --muted:#687385; --line:#dfe5ec; --paper:#fff; --canvas:#f3f6f8; --accent:#0b57d0; --green:#0f766e; --navy:#102033; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.65; color:var(--ink); background:linear-gradient(180deg,#eef4f7 0,rgba(238,244,247,0) 360px),var(--canvas); }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+main { max-width:980px; margin:0 auto; padding:40px 22px 80px; min-height:100vh; }
+.article-shell { max-width:820px; margin:0 auto; padding:44px 48px 64px; background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 18px 50px rgba(23,32,42,.08); }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:38px; align-items:center; padding:42px 0 38px; border-bottom:1px solid var(--line); }
+.kicker { margin:0 0 12px; color:var(--green); font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.hero h1 { margin:0; max-width:760px; font-size:4.4rem; line-height:.98; letter-spacing:0; }
+.lede { max-width:650px; margin:22px 0 0; color:var(--muted); font-size:1.1rem; }
+.hero-link { margin-top:18px; font-weight:800; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.hero-btn { display:inline-flex; align-items:center; padding:9px 15px; border-radius:7px; background:var(--navy); color:#fff; font-size:.94rem; font-weight:750; border:1px solid var(--navy); }
+.hero-btn:hover { text-decoration:none; opacity:.92; }
+.hero-btn-secondary { background:var(--paper); color:var(--navy); border-color:#c6d1dc; }
+.hero-btn-secondary:hover { border-color:var(--navy); }
+.index-search { display:flex; align-items:center; gap:12px; margin-top:26px; }
+.index-search input { flex:1; min-width:0; padding:11px 14px; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 18px rgba(23,32,42,.04); }
+.index-search input:focus { outline:2px solid rgba(11,87,208,.22); border-color:var(--accent); }
+.search-status { color:var(--muted); font-size:.88rem; white-space:nowrap; }
+.hero-art { margin:0; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 18px 40px rgba(23,32,42,.1); }
+.hero-art img, .article-postcard img { width:100%; height:100%; display:block; object-fit:cover; }
+.article-postcard { margin:0 0 34px; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:#eef4f7; }
+.section-heading { margin:34px 0 14px; display:flex; justify-content:space-between; align-items:end; }
+.section-heading h2 { margin:0; font-size:1.4rem; }
+.cards { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.older-digests { margin-top:24px; }
+.older-digests summary { display:flex; align-items:center; gap:10px; cursor:pointer; padding:16px 0; border-top:1px solid var(--line); color:var(--accent); font-weight:750; }
+.older-digests .cards { margin-top:4px; }
+.older-count { color:var(--muted); font-size:.88rem; font-weight:500; }
+.digest-card { margin:0; }
+.digest-card[hidden] { display:none; }
+.digest-card a { min-height:92px; display:grid; grid-template-columns:150px 1fr auto; gap:20px; align-items:center; padding:20px 22px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; box-shadow:0 10px 28px rgba(23,32,42,.05); }
+.digest-card a:hover { text-decoration:none; border-color:#b9c7d8; transform:translateY(-1px); }
+.card-date { color:var(--green); font-weight:700; font-variant-numeric:tabular-nums; }
+.card-title { font-size:1.08rem; font-weight:700; }
+.card-action { color:var(--accent); font-size:.92rem; font-weight:700; white-space:nowrap; }
+.article-page main { max-width:900px; }
+.article-page h1 { margin:0 0 8px; font-size:2.7rem; line-height:1.08; letter-spacing:0; }
+.page-date { margin:0 0 30px; color:var(--muted); font-size:.95rem; }
+.article-page h2 { font-size:1.25rem; margin:42px 0 12px; padding-top:18px; border-top:1px solid var(--line); }
+.run-block + .run-block { margin-top:42px; padding-top:8px; border-top:2px solid var(--line); }
+p { margin:10px 0; } .article-page p { color:#243241; } ul { padding-left:24px; } li { margin:8px 0; }
+@media (max-width:720px) { main{padding:28px 16px 64px;} .article-shell{padding:30px 22px 44px;} .hero{grid-template-columns:1fr; gap:22px; padding-top:34px;} .hero h1{font-size:2.5rem;} .hero-art{max-width:420px;} .article-page h1{font-size:2rem;} .digest-card a{grid-template-columns:1fr; gap:8px; min-height:0;} .card-action{white-space:normal;} .index-search{flex-direction:column; align-items:stretch;} }
+.card-title,.article-shell { overflow-wrap:anywhere; min-width:0; }
+.card-title small { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); font-weight:500; }
+.article-nav { display:flex; justify-content:space-between; margin-bottom:12px; font-size:.92rem; }
+.article-page h1.page-date {font-size:1.35rem;line-height:1.35;color:var(--ink);margin:18px 0}
+.article-page h3 { font-size:1.45rem; line-height:1.4; margin:34px 0 10px; scroll-margin-top:22px; }
+.episode-list ol { padding-left:1.5em; margin:0; }
+.episode-list li::marker { color:var(--green); font-weight:700; }
+.episode-meta,.origin { font-size:.86rem; margin-right:14px; color:#536477; display:inline-block; }
+.origin { color:var(--accent); }
+.article-page .episode-lead { font-size:1.13rem; font-weight:600; border-left:3px solid var(--green); padding-left:16px; margin:22px 0; }
+.article-page ul { list-style:none; padding:0; line-height:1.85; }
+.article-page ul li { margin:22px 0; }
+.memo-title { display:block; font-size:1.06rem; margin-bottom:5px; color:#116b62; }
+@media(min-width:721px){.digest-card a {grid-template-columns:80px minmax(0,1fr) auto}}
+@media(max-width:720px){.digest-card a {grid-template-columns:minmax(0,1fr) auto;padding:15px}.card-title{grid-column:1/-1}.card-action{grid-area:1/2}.article-shell{padding:18px 16px}.article-page main{padding:12px 8px}.article-page h3{font-size:1.22rem}}
+</style>
+</head>
+<body class="article-page">
+  <main>
+<article class="article-shell">
+<nav class="article-nav"><a href="index.html">全部简报</a><a href="map.html">播客地图</a></nav>
+<h1 class="page-date">12/31 · 播客简报</h1>
+<figure class="article-postcard">
+  <img src="assets/postcards/20261231.jpg" width="960" height="640" decoding="async" alt="每日播客明信片">
+</figure>
+<nav class="episode-list" aria-label="本期目录"><ol><li><a href="#all-in-s-2026-bestie-awards-and-reactions-to-the-us-bombing-cuba">All-In&#x27;s 2026 Bestie Awards and Reactions to the US bombing Cuba</a></li><li><a href="#rogo-investing-superintelligence-business-breakdowns-ep-251">Rogo: Investing Superintelligence - [Business Breakdowns, EP.251]</a></li><li><a href="#from-the-vault-dr-becky-on-why-you-re-not-a-bad-parent-you-re-just-overwhelmed">From the Vault: Dr. Becky on Why You’re Not a Bad Parent, You’re Just Overwhelmed</a></li><li><a href="#essentials-fitness-toolkit-for-improved-physical-health">Essentials: Fitness Toolkit for Improved Physical Health</a></li><li><a href="#spies-lost-civilizations-ufos-and-black-holes-neil-degrasse-tyson-michio-kaku-graham-hancock">Spies, Lost Civilizations, UFOs and Black Holes | Neil deGrasse Tyson, Michio Kaku, Graham Hancock</a></li><li><a href="#htc-google-and-the-future-of-mobile">HTC, Google and the Future of Mobile</a></li><li><a href="#doordash-looking-for-profitable-routes-business-breakdowns-ep-88">DoorDash: Looking for Profitable Routes - [Business Breakdowns, EP. 88]</a></li></ol></nav>
+<section class="run-block"><h2 id="今日更新">今日更新</h2>
+<h3 id="all-in-s-2026-bestie-awards-and-reactions-to-the-us-bombing-cuba">All-In&#x27;s 2026 Bestie Awards and Reactions to the US bombing Cuba</h3>
+<span class="episode-meta">来源：All-In with Chamath, Jason, Sacks &amp; Friedberg</span>
+<a class="origin" href="https://allinchamathjason.libsyn.com/all-ins-2026-bestie-awards-and-reactions-to-the-us-bombing-cuba">节目原文 ↗</a>
+<span class="episode-meta">状态：完整转录 · 摘要仅取前段</span>
+<p class="episode-lead">Anthropic 在 2026 年完成对 OpenAI 的反超并实现惊人增长，而美国对古巴哈瓦那船厂实施空袭则拉开区域战略调整序幕。</p>
+<ul>
+<li><strong class="memo-title">美军空袭古巴哈瓦那船厂与地缘政治主张</strong>美国出动 F-35 战机对古巴哈瓦那船厂的四座仓库实施了打击，造成一人受伤。特朗普公开表示该地直接威胁本土安全，并将其定性为第一阶段行动，同时警告古巴不得报复。古巴总统否认建造攻击型无人机，古巴随后切断外交关系并驱逐美方外交官。美方在行动中提及门罗主义，旨在确立西半球主导地位并排挤中俄影响力。</li>
+<li><strong class="memo-title">Anthropic 跃升与大模型竞争格局的转变</strong>Anthropic 在 2026 年实现显著增长，截至 10 月 31 日年化营收跑道达 800 亿美元，持有 200 亿美元现金，并完成了大规模 IPO。相比之下，OpenAI 早期建立的消费端分发优势未能保持领先，其 IPO 被推迟至次年，最新融资轮次也面临较大难度。市场普遍认为 Anthropic 凭借面向开发者的企业级货币化策略成功完成了反超。</li>
+<li><strong class="memo-title">存储芯片寡头的爆发与 SaaS 信贷面临的冲击</strong>以 SK 海力士、三星和美光为代表的内存芯片寡头迎来业绩暴涨，美光上季度营收达 636 亿美元且毛利率高达 87%，其股东绝对回报甚至超越了 Anthropic 的市值创造。与此同时，依赖软件循环收入（SaaS）的庞大私人信贷市场遭到 AI 带来的技术重估冲击，摩根士丹利数据显示部分相关贷款已被大幅标记减值。</li>
+<li><strong class="memo-title">科学界学术造假危机的暴露与 AI 的反证作用</strong>学术界爆发了广泛的同行评审造假丑闻，部分顶级期刊和知名机构因基础研究数据存在水分甚至被下架大量论文。科学家由于长期面临资金申请和职位晋升的考核压力，导致学术腐败现象严重。与此同时，人工智能在科学研究中展现出通过计算与形式化验证协助寻找客观事实的能力。</li>
+<li><strong class="memo-title">医疗与科技领域的具体创新突破</strong>默克与莫德纳公布了个性化 mRNA 癌症疫苗三期试验的成功结果，实现针对个人肿瘤的靶向治疗。同时，口服 GLP-1 减肥药作为消费科技领域的重要创新，免除了注射的不便，并展现出帮助使用者实现显著减重且无明显副作用的临床效果。</li>
+<li><strong class="memo-title">科技就业恐慌的幻灭与劳动力市场现实</strong>此前引发广泛恐慌的“AI 就业末日”论调在 2026 年被现实数据证伪，失业率维持在历史低位的 4.1% 左右。多项研究和媒体报道指出，尽管 AI 工具提升了企业的开发与运营效率并催生了更多业务雄心，但并未如预期般引发大规模白领失业潮。</li>
+<li><strong class="memo-title">我应该记住什么</strong>关注未来开源 AI 模型与封闭专有模型在推理真实性及合规控制上的博弈。留意学术界和医疗领域后续对存量文献的进一步清查结果；观察美国在拉美方向（如古巴、委内瑞拉或格陵兰）后续军事与外交策略的进一步演变。</li>
+</ul>
+<h3 id="rogo-investing-superintelligence-business-breakdowns-ep-251">Rogo: Investing Superintelligence - [Business Breakdowns, EP.251]</h3>
+<span class="episode-meta">来源：Business Breakdowns</span>
+<a class="origin" href="https://colossus.com/episode/building-investing-superintelligence/">节目原文 ↗</a>
+<span class="episode-meta">状态：完整转录 · 摘要仅取前段</span>
+<p class="episode-lead">Rogo 的创始人 Gabe Dingle 透露，随着大模型能力和底层封装的成熟，公司已从早期“产品粗糙、演示好看但不好用”的阶段，演进到能够替代初级投资与投行人员完成复杂交易的阶段，其年度经常性收入已突破 1 亿美元。</p>
+<ul>
+<li><strong class="memo-title">大模型与应用产品的演进历程</strong>Rogo 的产品发展与底层大模型的发展紧密相连。创始人 Gabe Dingle 尝试过多次早期金融 AI 均告失败，直到 GPT-3 推出才开始创业。早期产品仅能做炫酷的演示，实际效果不佳。随着 o1 Pro 问世，产品具备了足够的可靠性，成为合格的搜索与基础计算工具。而在 Opus 45 及近期模型迭代后，只要给予正确的指令和上下文，模型已能胜任初级投资专业人士或初级银行家的绝大部分工作。</li>
+<li><strong class="memo-title">聚焦高附加值交易与复杂合规环节</strong>Rogo 的核心客户并非公开市场散户或单纯的公开股票基金，而是交易撮合者（Dealmakers）、买方和卖方等参与企业并购交易的人群。相比公开市场已有现成基础设施，私募和并购涉及大量非标准化的文书、数据室准备、尽调问卷以及合规审计。Rogo 通过构建细致的交互流，例如允许银行 MD 通过邮件发送批注并在 20 分钟内返回，同时自动更新 CRM 和系统记录，切入了复杂的垂直领域。</li>
+<li><strong class="memo-title">构建对抗基础大模型厂商的护城河</strong>面对 OpenAI 和 Anthropic 等基础大模型厂商可能切入金融领域的担忧，Rogo 采取了构建垂直护城河的策略。大模型厂商追求通用及更大规模营收，不会专门去开发处理未公开重大非公开信息（MNPI）的完美审计合规 plumbing、复杂的合规安全数据室，或是充当非标准化资产交易的底层通信和撮合 venue。Rogo 深入这些杂乱的具体工作流，建立了大厂不愿涉足的底层基础设施。</li>
+<li><strong class="memo-title">AI 软件公司的商业模式与定价困境</strong>Rogo 目前采用传统企业软件的按席位（Per-seat）定价模式，因为其买家习惯于向彭博、FactSet、Capital IQ 或 Pitchbook 支付席位费。虽然使用量和底层 token 消耗在指数级增长，导致服务好客户的成本上升，但由于产品路线图仅完成了 1%，团队更看重成为客户长期的战略伙伴。创始人预测，行业最终需要向按使用量计费、甚至按投资创意准确性或交付成果的按成效计费（Outcome-based）演进。</li>
+<li><strong class="memo-title">高增长初创企业的内部运营与招聘复盘</strong>为了支撑极快的扩张速度，Rogo 将内部所有会议记录 100% 录音并输入到名为 Shrek 的内部公司大脑中，以解决团队规模扩大后的知识传承和赋能问题。在融资早期，Gabe 曾遭遇 40 家顶级风投拒绝，主要由于旧金山投资人对传统金融市场规模缺乏直觉、早期产品准确率不足以及对创始人的信任度不够。最终在 Keith Rabois 等人的支持下，通过不断迭代产品和动态调整策略渡过了难关。</li>
+<li><strong class="memo-title">传统金融行业的创新者窘境与未来机遇</strong>过去十年，传统私募和对冲基金作为资本配置者赚取了高额利润，行业并未遭遇颠覆性冲击。但 AI 的崛起正在打破这一平静，迫使机构重新思考未来 10 年企业价值将从 90% 依赖优秀人才转向 90% 依赖软件、数据和自主运行系统。行业领先者需要打破常规，将会话和专家大脑沉淀为系统所有，并将并购等原本高度依赖人工的流程转变为更加透明、高效的自动化风控与资产定价市场。</li>
+<li><strong class="memo-title">我应该记住什么</strong>在金融和资本市场等垂直领域评估 AI 应用时，关键不在于基础大模型的通用智力，而在于是否攻克了合规审计、非公开信息管理及系统间集成的“最后一公里”底层水管（Plumbing）；应用层公司若想对抗底层大模型厂商的降维打击，必须深入复杂的垂直工作流，构建对手不愿拾取或不愿投入重资产搭建的交易场所、合规数据室与特定系统记录。</li>
+</ul>
+<h3 id="from-the-vault-dr-becky-on-why-you-re-not-a-bad-parent-you-re-just-overwhelmed">From the Vault: Dr. Becky on Why You’re Not a Bad Parent, You’re Just Overwhelmed</h3>
+<span class="episode-meta">来源：What now with Trevor Noah</span>
+<a class="origin" href="https://www.siriusxm.com">节目原文 ↗</a>
+<span class="episode-meta">状态：音频过长，仅有部分 transcript</span>
+<p class="episode-lead">育child并非一味控制行为，而是通过区分身份与行为、接纳情绪、提前消除陌生感等方式建立情感连接，这不仅能帮助孩子成长，也促使成年人治愈童年创伤并重新认识自我。</p>
+<ul>
+<li><strong class="memo-title">育儿不仅是纠正行为更是自我回归</strong>临床心理学家贝基·肯尼迪（Dr. Becky）指出，育儿的目的不仅是将更好的孩子带入世界，更是成年人借由与孩子的相处，去直面和修复自身童年未解的创伤。如果父母在孩子哭闹时情绪崩溃并持续吼叫，单靠短暂的儿童心理治疗很难产生长期效果。育儿是成年后极佳的个人成长契机，因为日常琐事会逼迫父母去面对自己当年未曾理清的情绪与反应。</li>
+<li><strong class="memo-title">警惕被动接收来自长辈的负面标签</strong>人在成长过程中常把父母或成年人赋予的标签全盘接受，误以为那就是真实的自己。贝基提出父母是孩子的“镜子”，孩子会通过父母的反应来形成自我认同。若家庭中存在二元对立的评价（如一个孩子被定义为大方而另一个被定义为自私），孩子便会把这种负面映象内化。打破这种局限需要成人意识到，许多性格底色并非天生，而是被动承接了早年的外部评价。</li>
+<li><strong class="memo-title">用好孩子与坏行为之间留出好奇心</strong>当孩子在公共场合或超市崩溃大哭时，外界往往将其贴上“被宠坏”的标签。贝基主张“好孩子有艰难时刻”的理念，即必须将孩子的身份与具体行为分离开来。 tantrum（情绪崩溃）的本质是“情绪大于技能”，当孩子表现糟糕时，如果把他们等同于问题本身，亲子关系就会变成对立。保持好奇心去理解情绪背后的诉求，远比直接惩罚或贴标签更有效率，也能避免成年人重蹈覆辙。</li>
+<li><strong class="memo-title">通过减少突发感来降低情绪对抗</strong>面对难以应对的困难场景或情绪爆发，提前预告和消除陌生感是极其高效的干预手段。贝基举例称，在带孩子去容易失控的场所前，通过讲故事或提前进行情境模拟（如“等下看到想要的玩具却不能买会很难受，我们该怎么做”），可以移除突发情绪带来的惊吓感。这不仅适用于儿童，对成年人在面对充满不确定性的生活与人际社交时同样奏效。</li>
+<li><strong class="memo-title">家庭系统中的角色分工与隐藏代价</strong>手足系统和家庭环境会塑造个人的行为防御机制。若某个孩子被默认承担了家庭中100%的“淘气”与情绪宣泄，另一个孩子则往往会走相反的路——成为极度懂事、压抑自我需求以维持和平的人。这种早期为了求生或适应系统而习得的防御机制，在成年后往往会导致自我遗弃，甚至在选择伴侣时更容易被相似的熟悉感（如高冲突环境）所吸引。</li>
+<li><strong class="memo-title">我应该记住什么</strong>当面对他人或自己情绪崩溃（短路）时，尝试把身份和当前的行为剥离开，区分什么是“好的本质”和“暂时的技能不足”；在面对已知会有压力的社交或生活事件时，提前进行情境预告和心理准备，以减少未知带来的防御和对抗。</li>
+</ul>
+<h3 id="essentials-fitness-toolkit-for-improved-physical-health">Essentials: Fitness Toolkit for Improved Physical Health</h3>
+<span class="episode-meta">来源：Huberman Lab</span>
+<a class="origin" href="https://www.hubermanlab.com/episode/essentials-fitness-toolkit-for-improved-physical-health">节目原文 ↗</a>
+<span class="episode-meta">状态：已读音频详细听记</span>
+<p class="episode-lead">提出一套为期一周的结构化健身模板，通过将耐力、力量、高强度间歇训练与冷热交替恢复法科学错开，帮助人们在兼顾全身肌肉群与心血管健康的同时实现持续进步。</p>
+<ul>
+<li><strong class="memo-title">每周长距离耐力训练的基础与调整</strong>周日通常安排60到75分钟的Zone 2慢跑、划船或骑行等持续性运动，心率提升但仍能轻松交谈。每周获得180到200分钟的Zone 2训练对心血管、代谢及肌肉利用有巨大益处。初学者可从较短时间开始，随体能逐渐增加时长、负重或速度。长期坚持时，若处于中等重复次数的月份，会发现该项耐力训练明显更易进行，因为大重量训练和中等重量训练会激活肌肉不同的生理过程。</li>
+<li><strong class="memo-title">下肢力量训练的代谢启动与周期循环</strong>周一进行约10分钟热身和50到60分钟的下肢力量训练，涵盖股四头肌、腘绳肌和小腿等大肌群，以启动代谢并促进激素释放。训练采用3到4周的周期轮换：一个月采用较低次数（4-8次）和较高组数（3-4组）以达到较重负荷；下个月则切换至中等重复次数（8-12次或15次）、较少组数以及中等重量。由于同类肌肉群需要更长恢复时间，本周不再安排第二次直接下肢力量训练。</li>
+<li><strong class="memo-title">冷热交替恢复法在周二的应用机制</strong>周二不安排耐力或抗阻训练，而是进行冷热交替以加速周一腿部训练后的恢复，并带来心血管及脑部健康益处。具体方式为进入约热至20分钟的桑拿房，随后进入45到50华氏度的冷水浴或冷水澡，重复3到5轮（热20分钟、冷约5分钟）。高温会导致血管舒张，低温会导致血管收缩，这种交替能放大心血管和脑部血流改善的效果。初学者需根据自身耐受力逐步建立适应，避免发生休克或危险。</li>
+<li><strong class="memo-title">torso与颈部训练的高效组合</strong>周三集中训练躯干推拉肌群与颈部，以实现时间的高效性并带来全身激素和代谢效应。训练涵盖胸、肩、背等肌群，既锻炼力量也兼顾关节稳定与体态平衡。同时强调必须训练颈部以维持脊柱稳定和防止头前倾等问题，方法是用毛巾包裹轻量杠铃片进行各方向的头颈移动，避免因做颈桥对椎间盘造成突发且严重的损伤。抗阻训练同样遵循每月在大重量与中等重量之间交替的周期。</li>
+<li><strong class="memo-title">中高强度心血管与高强度间歇训练的间隔安排</strong>周四进行约35分钟、达到个人极限75%到80%强度的中等高强度心血管运动（如跑步），此时呼吸较重无法纯鼻呼吸，能调动多系统燃料与心血管网络。周五则安排高强度间歇训练（HIIT），如在风阻单车上进行20到30秒全速冲刺与10秒休息，重复8到12轮，这不仅能锻炼心血管最大心率，还能对下肢肌肉产生间接的强度与肌肥大刺激，充当本周不举重的第二次腿部训练。HIIT不能紧接在练腿日之后，必须间隔两到三天以免影响腿部恢复。</li>
+<li><strong class="memo-title">周末的小肌群强化与结束时的慢呼吸收尾</strong>周六安排手臂、小腿、颈部以及躯干的间接训练，例如通过双杠臂屈伸和引体向上等动作同时刺激手臂与背部、胸肩，防止周三建立的肌肥大效果消退。整个方案不应教条化，可根据个人情况调整日期，但必须保证合理的肌肉恢复间距。所有训练结束时，均建议进行3到5分钟的刻意慢速呼吸，以向下调节神经系统并实现最大化的快速恢复。</li>
+<li><strong class="memo-title">我应该记住什么</strong>高强度间歇训练（HIIT）不应安排在下肢力量训练的紧邻次日，必须错开两到三天以确保肌肉充分恢复；颈部力量训练虽然对脊柱稳定至关重要，但应使用包裹重物的轻量动作进行，避免盲目采用颈桥导致椎间盘突然受损。</li>
+</ul>
+<h3 id="spies-lost-civilizations-ufos-and-black-holes-neil-degrasse-tyson-michio-kaku-graham-hancock">Spies, Lost Civilizations, UFOs and Black Holes | Neil deGrasse Tyson, Michio Kaku, Graham Hancock</h3>
+<span class="episode-meta">来源：Diary of a CEO</span>
+<span class="episode-meta">状态：完整转录 · 摘要仅取前段</span>
+<p class="episode-lead">吉萨大金字塔的尺寸和精确对齐暗合了岁差等古代神话数字，暗示人类可能存在遗忘的远古文明。同时，情报人员披露的漏洞与潜伏特工细节提醒公众，数字设备的绝对安全并不存在。</p>
+<ul>
+<li><strong class="memo-title">吉萨大金字塔的尺寸与天文对齐是否包含未知密码</strong>吉萨大金字塔底座边长误差极小，高度和底座周长乘以特定比例（如43,200倍）分别对应地球的极半径和赤道周长。考古学界多将其视为巧合，但该比例属于源自岁差周期（岁差即地轴缓慢摇摆、导致春分点沿黄道星座缓慢移动的现象，周期约26,000年）的数字序列，并在全球古代神话中多次出现。这种将天文知识编码于建筑中的做法，暗示4,500年前的古人或继承了更早失落文明的科学知识，而非当时的主流认知所能解释。</li>
+<li><strong class="memo-title">金字塔建造后的退化与地下遗迹的勘测争议</strong>第四王朝之后，埃及金字塔的建造水准在第五和第六王朝出现明显退化，内部虽然精美但外部结构逐渐粗糙。大金字塔内部保留了原初的走廊系统，且现代地质雷达测年显示卡夫拉金字塔下方存在数百英尺深的复杂地下结构，如螺旋阶梯等。然而主流考古界对此持怀疑甚至抗拒态度。研究者认为应当通过对比已知地下城市（如土耳其地下城）来验证雷达技术的准确性，而非直接否定吉萨高原存在巨大地下空间的可能。</li>
+<li><strong class="memo-title">都灵裹尸布的科学检测与耶稣复活的物证争议</strong>作为研究耶稣历史真实性的关键实物，长14英尺的都灵裹尸布引发了科学界与宗教界的长期争论。支持者指出，其上的血迹呈现正确的动脉与静脉流向，手腕而非手掌的钉痕符合罗马残酷钉刑的史实，且其微观图像的形成机制无法由人手复制。然而，牛津大学等三家独立实验室通过放射性碳测年，将其年代指向公元1260至1390年间，使多数主流科学界倾向于将其视为中世纪伪造物，双方对经文记载的裹尸布细节与物理证据的解读存在根本分歧。</li>
+<li><strong class="memo-title">数字设备的安全盲区与情报机构的窃密能力</strong>前情报人员指出，由于各国外情报机构具备强大的通信拦截能力，普通人的数字设备并非如想象般安全。根据2017年维基解密披露的“Vault 7”文件，情报部门能够远程入侵电脑和汽车系统，甚至将处于关机状态的智能电视变成麦克风。这表明在现代技术环境下，所有个人通信和数字痕迹都面临暴露风险，公众应当对电子设备的安全性保持警惕。</li>
+<li><strong class="memo-title">潜伏特工的残酷培训与日常生活中情报人员的概率</strong>冷战时期的间谍活动不仅依靠高科技，还包括深度的心理操控与潜伏训练。例如某些国家会将特工自幼培育成掌握特定文化背景和语言的“潜伏特工”，潜入目标国家生活数十年以等待激活指令。通过数学概率计算，如果将国内外的谍报人员总量估算为5万至6万人，一个普通人在美国国防企业工作或在华盛顿等特定区域，每年遇到外国情报人员或间谍活动的概率显著增加。</li>
+<li><strong class="memo-title">人类对地外文明与黑洞物理现象的科学观测</strong>针对不明飞行物（UAP）现象，物理学界认为95%的目击事件可由自然或物理规律解释，其余5%尚无实物证据证明其属于外星文明造访。要证明地外文明的存在，必须获得如飞行器残骸等实质性的“第二类接触”物证。此外，宇宙中的黑洞是质量极大、引力极强的区域，其逃逸速度达到了光速，一旦越过事件视界便无法逃脱，这构成了现代天体物理学对宇宙演化理解的重要基础。</li>
+<li><strong class="memo-title">我应该记住什么</strong>在评估古建筑或历史文物的科学编码时，需区分其底层数据是纯粹巧合还是源自特定天文周期的刻意设计；面对数字设备的隐私安全时，应意识到所有联网设备及车辆系统在特定情报级技术面前均存在被远程拦截或控制的风险。</li>
+</ul>
+<h2 id="历史精选">历史精选</h2>
+<h3 id="htc-google-and-the-future-of-mobile">HTC, Google and the Future of Mobile</h3>
+<span class="episode-meta">来源：Acquired</span>
+<a class="origin" href="http://acquired.fm/">节目原文 ↗</a>
+<span class="episode-meta">状态：完整转录 · 摘要仅取前段</span>
+<p class="episode-lead">Google 以 11 亿美元现金收购 HTC 约半数手机硬件工程团队及非独占专利授权，试图复制苹果的软硬件纵向整合能力以应对下一代移动体验的挑战。</p>
+<ul>
+<li><strong class="memo-title">谷歌对宏达电的核心收购内容</strong>2017年9月21日，谷歌与宏达电（HTC）达成总额 11 亿美元现金的协议，收购其约半数员工（约 2000 人）以及曾为谷歌代工 Pixel 手机的硬件工程团队和供应链资产。同时，该交易包含宏达电知识产权的非独占授权。宏达电自身的品牌、Vive 虚拟现实业务及非谷歌手机业务将保持独立运作。此举使谷歌能将此前分属两家公司的硬件与软件团队整合在同一屋檐下，提升产品研发效率。</li>
+<li><strong class="memo-title">宏达电在智能手机浪潮中的兴衰轨迹</strong>宏达电于1997年在台湾成立，早期作为代工厂为 HP、Compaq 及 Palm（如 Treo 650）等生产 PDA 及早期智能设备。2008年，宏达电参与创立开放手机联盟，并推出全球首款安卓手机 HTC Dream（美国 T-Mobile G1）。此后，其曾推出美国首款 4G 手机，并在2010至2011年间市值达 200 至 300 亿美元巅峰，甚至曾收购 Beats 51% 的股权。但随后五年其未能保持优势，至交易前夕其市值已跌至约 19 亿美元（约 580 亿新台币），股价较巅峰下跌 90%。</li>
+<li><strong class="memo-title">谷歌硬件业务的前车之鉴与组织延续</strong>谷歌曾在2012年以 125 亿美元收购摩托罗拉移动，运营两年半后以约 3 亿美元出售给联想（保留专利并剥离机顶盒业务），亏损惨重。然而，此次负责收购与硬件业务的主管 Rick Osterloh 曾在谷歌收购期担任摩托罗拉高管，后于2016年回归谷歌掌管硬件。尽管历史相似，但本次谷歌采取了更具针对性且风险缓释的策略，以 11 亿美元精准获取所需的硬件团队与供应链经验，避免了全资收购庞大实体的重蹈覆辙。</li>
+<li><strong class="memo-title">横向业务模式面临垂直整合的巨大压力</strong>谷歌长期作为依赖搜索广告的横向软件与服务公司，通过安卓系统保持生态开放。然而，面对苹果在芯片设计、供应链运营以及软硬件深度集成（如 Face ID 与 AR Kit）方面建立的壁垒，传统手机厂商与纯系统提供商的生存空间受到挤压。随着设备逐渐走向背景化、无缝化，谷歌意识到仅靠软件已不足以应对新一代计算平台的竞争，因此必须通过此次交易补齐硬件设计与供应链短语。</li>
+<li><strong class="memo-title">核心搜索业务正面临垂直化分流的威胁</strong>谷歌的核心商业模式依赖于通过浏览器和搜索入口展示广告来获取收入。然而，垂直领域的专业应用正在不断侵蚀其流量。例如，用户寻找住宿时不再使用谷歌搜索，而是直接打开 Airbnb；出行时直接使用 Uber。此外，随着语音交互和单一答案取代传统的蓝字搜索链接，谷歌自身的商业变现模式也面临着向新硬件与新体验转型的结构性压力。</li>
+<li><strong class="memo-title">我应该记住什么</strong>在科技硬件与 AI 时代的竞争中，纯粹的软件横向模式是否会因缺乏软硬件一体的垂直整合能力而被边缘化？；宏达电在剥离谷歌代工核心团队并获得 11 亿美元现金后，未来将如何在代工与自有品牌之间重新定位？</li>
+</ul>
+<h3 id="doordash-looking-for-profitable-routes-business-breakdowns-ep-88">DoorDash: Looking for Profitable Routes - [Business Breakdowns, EP. 88]</h3>
+<span class="episode-meta">来源：Business Breakdowns</span>
+<a class="origin" href="https://www.joincolossus.com/episodes/77193239/newberg-doordash-looking-for-profitable-routes">节目原文 ↗</a>
+<span class="episode-meta">状态：已读音频详细听记</span>
+<p class="episode-lead">DoorDash虽通过非核心郊区切入并实现疫情爆发式增长，但受限于低客单价与高额履约成本，其核心餐饮外卖业务面临严峻盈利压力，正试图通过拓展非餐饮零售、自营仓库DashMart及CPG广告业务寻找增量。</p>
+<ul>
+<li><strong class="memo-title">郊区切入与疫情期的爆发式扩张</strong>DoorDash由四位斯坦福学生在2013年创立，其灵感源于对帕洛阿尔托地区一家因人手不足错失大单的马卡龙店的访谈。早期通过简陋的静态网站和Google Voice接单，并选择从旧金山周边的郊区市场切入而非直接进入市中心。疫情期间，其交易额实现三倍增长，2020年接近250亿美元，2021年达到约420亿美元，预计2022年将达到约530亿美元。尽管总可服务市场规模巨大，仅美国餐厅、便利店和杂货市场便达1.6万亿美元，但随着整体增长率从2021年的70%放缓至2022年的26%（预计），公司也面临着6%的裁员压力。</li>
+<li><strong class="memo-title">低客单价与履约成本的利润困境</strong>末端物流的盈利能力受到持续质疑。以100美元的高价值订单为例，餐厅支付25%佣金，扣除司机收入及运营成本后对平台收益较好；然而，平台平均订单金额仅为31美元左右，使得DoorDash从单笔普通订单中仅能获得约1美元的微薄利润。综合来看，其杂货订单亏损约10%，餐厅订单盈利约5%，整体综合盈利约为3.1%。此外，间接成本随规模扩大而增加，做空者Jim Chanos指出这与公司宣称的规模化效率形成对比。运营成本中，骑手劳动力成本占核心地位，且受到监管政策压力的直接影响。</li>
+<li><strong class="memo-title">劳动力监管与最低工资带来的成本上升</strong>零工经济的法律与监管动态对DoorDash的成本结构构成持续压力。以加州Prop 22法案及类似立法趋势为例，平台被要求满足严格的标准，包括骑手净收入需达到参与时间最低工资的120%、每英里报酬达到30美分（随通胀调整），以及为每周工作超15小时的骑手提供健康福利。实际操作显示，平台需额外支付17%-19%的费用来覆盖这些合规成本。同时，以纽约市为例，随着最低工资标准的提升，骑手在路上的时间成本拉高了单笔配送成本，使得原本微利的31美元订单变得更加不可持续。</li>
+<li><strong class="memo-title">餐厅的平台依赖与白标服务的博弈</strong>疫情前，餐厅普遍将外卖平台视为吸引增量客户的渠道；但在疫情后，随着线上订单占比接近100%，支付25%的高额佣金令商家难以承受。为此，部分餐厅试图通过建立独立网站或App来规避平台佣金，保留客户数据并自行决定配送成本。而DoorDash则推出了“白标服务”（White Labeling），允许餐厅在自己的渠道接单，并交由DoorDash完成配送。这种折衷方案让餐厅能够将原本支付给平台的佣金转用于覆盖配送成本。不过，虚拟品牌（如幽灵厨房和名人联名汉堡）在实体堂食恢复后，因产品质量控制和边际成本问题，正面临餐厅兴趣减弱和市场饱和的挑战。</li>
+<li><strong class="memo-title">转向非餐饮零售、自营仓库与广告变现</strong>为缓解餐饮业务的低利润率，DoorDash积极开辟新增长点。公司通过收购沃尔玛便利店业务等方式进军非餐饮品类，并推出自营仓库模式的DashMart，直接拥有库存并销售快消品，以获取全额利润。在广告业务方面，DoorDash借鉴类似Instacart的模式，招募数万家非餐厅商户入驻，并向快消品公司（CPG）出售搜索置顶及相关推广广告位。相较于面临成本压力的餐厅，CPG公司拥有更充裕的营销预算，这使得广告业务被视作未来提升平台整体盈利能力的重要突破口。</li>
+<li><strong class="memo-title">我应该记住什么</strong>外卖平台的商业模式本质上高度依赖订单密度，当平均订单金额较低（如31美元）而最低工资标准大幅提高时，单笔履约成本极易吞噬平台利润；评估外卖与本地生活平台时，需区分其传统的第三方佣金模式与高毛利的CPG广告及自营仓（如DashMart）第一方零售模式在盈利结构上的根本差异。</li>
+</ul></section>
+    </article>
+  </main>
+</body>
+</html>
